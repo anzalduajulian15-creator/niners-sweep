@@ -528,3 +528,4 @@ html.rm .wpb i{transition:none}
 .lcode{font-family:Graduate,serif;font-size:22px;letter-spacing:.12em;color:var(--gold2)}
 #linkrow{display:grid;gap:8px;margin-top:12px}#linkenter{margin:0}
 .brdform .row3{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){#brdgame{flex-wrap:nowrap}#brdgame button{padding:0 11px}}
