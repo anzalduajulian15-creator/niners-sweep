@@ -16,6 +16,10 @@ The apps are free and provided "as is," without warranties of any kind. Scores, 
 
 Gold, Fan XP, levels, items and trophies are for entertainment only. They have no real-world or cash value, can't be purchased, sold, traded or redeemed, and can be lost if you clear your browser data. Pick'em is a free prediction game with no entry fee, prizes or wagering of any kind.
 
+## Leaderboards
+
+Pick a name that's friendly and isn't someone else's real name, a slur, or offensive. Play fairly: don't edit the app, your saved data or network requests to post scores you didn't earn. The owner can hide names, remove scores or reset the leaderboards at any time without notice.
+
 ## Outside links
 
 The apps link to other websites, such as official ticket and team stores. Those sites aren't run by this project; their own terms and privacy policies apply, and any purchase you make there is between you and them.

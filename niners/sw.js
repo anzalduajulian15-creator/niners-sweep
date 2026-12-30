@@ -2,10 +2,10 @@
 // Pages, code and styles: network first, so updates show up right away; the cached copy is used offline.
 // Fonts and icons: cache first, since they never change.
 // Bump the version in C on every release so old caches get cleared.
-const C='niners-v6';
+const C='niners-v7';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png',
   './css/fonts.css','./css/app.css',
-  './js/diag.js','./js/core.js','./js/rewards.js','./js/scores.js','./js/trivia.js','./js/battle.js','./js/kick.js','./js/gameday.js','./js/live.js','./js/social.js','./js/app.js',
+  './js/diag.js','./js/core.js','./js/rewards.js','./js/scores.js','./js/trivia.js','./js/battle.js','./js/kick.js','./js/gameday.js','./js/live.js','./js/social.js','./js/online.js','./js/app.js',
   './fonts/graduate-latin-400-normal.woff2','./fonts/barlow-latin-400-normal.woff2','./fonts/barlow-latin-600-normal.woff2','./fonts/barlow-latin-800-normal.woff2',
   './fonts/barlow-condensed-latin-600-normal.woff2','./fonts/barlow-condensed-latin-800-normal.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)))});

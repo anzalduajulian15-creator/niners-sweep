@@ -1,8 +1,8 @@
 /* Niners Sweep · Screens and router, home dashboard, install prompt, settings, reset and startup. */
 /* ---------- app screens + router ---------- */
-const SCREENS={home:['scores','dash','summary'],gameday:['gameday','season'],play:['playbar','battle','kick','trivia'],rewards:['rewards','trophies'],more:['morebar','highlights','players','teams','history','help','settings','legal']};
+const SCREENS={home:['scores','dash','summary'],gameday:['gameday','season'],play:['playbar','battle','kick','trivia'],rewards:['rewards','boards','trophies'],more:['morebar','highlights','players','teams','history','help','settings','legal']};
 const SUBS={play:['battle','kick','trivia'],more:['highlights','players','teams','history','help','settings','legal']};
-const ALIAS={scores:['home'],season:['gameday',null,'season'],trophies:['rewards',null,'trophies'],terms:['more','legal','terms'],privacy:['more','legal','privacy'],license:['more','legal','license'],credits:['more','legal','credits']};
+const ALIAS={scores:['home'],season:['gameday',null,'season'],trophies:['rewards',null,'trophies'],boards:['rewards',null,'boards'],leaderboards:['rewards',null,'boards'],terms:['more','legal','terms'],privacy:['more','legal','privacy'],license:['more','legal','license'],credits:['more','legal','credits']};
 const sub={play:store.get('ninersPlaySub','battle'),more:'highlights'};
 let curScr='';
 function parseHash(){
@@ -28,6 +28,7 @@ function route(){
   if(scr==='play'&&sub.play!=='trivia'&&typeof BL!=='undefined'&&BL.on)blEnd();
   const changed=scr!==curScr;curScr=scr;
   if(scr==='home')drawDash();
+  if(scr==='rewards'&&typeof drawBoards==='function')drawBoards();
   if(scr==='gameday'&&GD.tried&&Date.now()-(GD.at||0)>60000)loadGD();
   requestAnimationFrame(()=>{
     const tgt=anchor&&$(anchor);
@@ -51,6 +52,7 @@ function drawDash(){
   cards.push([dn<3?'':'','Challenges',`${dn} of 3 done`,nextC?nextC.t:'All done today. New ones at midnight.','#rewards',nextC?'75 gold each':'Nice work']);
   const open=GD.ok?pickGames().filter(g=>g.state==='pre'&&!(E2.picks[g.id]&&E2.picks[g.id].t)).length:0;
   cards.push([open?'hot':'',"Pick'em",open?`${open} game${open>1?'s':''} to pick`:`Record ${E2.pkW}–${E2.pkL}`,open?'Pay 150 gold each if right':'Check back before the next kickoff','#gameday',open?'Make picks':'Game Day']);
+  if(typeof ON!=='undefined')cards.push([ON.name?'':'hot','Leaderboards',ON.name?'See where you rank':'Join the boards',ON.name?'Weekly boards reset Monday':'Pick a name to post your scores','#boards',ON.name?'View boards':'Join']);
   const v=lvInfo(E2.xp);
   cards.push(['','Your level',`Level ${v.L} · ${v.title}`,`${v.need-v.into} XP to level ${v.L+1}`,'#play','Play to level up']);
   const hr=new Date().getHours();$('dashh').textContent=`${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}${E2.name?', '+E2.name:''}. Here's today.`;
@@ -90,7 +92,7 @@ $('snd').addEventListener('click',()=>setTimeout(applySettings,0));
 $('s_intro').onclick=()=>{try{localStorage.removeItem('ninersIntro')}catch(e){}$('s_intro').textContent='It will show next visit'};
 const BK_PREFIX='NSv1:';
 $('bkmake').onclick=()=>{
-  const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^niners/.test(k)&&k!=='ninersErrs')data[k]=localStorage.getItem(k)}}catch(e){}
+  const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^niners/.test(k)&&!/^niners(Errs|Dev|Online)$/.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
   $('bktext').value=BK_PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(data))));$('bkmsg').textContent='Backup code created. Copy it and keep it somewhere safe.';
 };
 $('bkcopy').onclick=()=>{if(!$('bktext').value)$('bkmake').click();copyText($('bktext').value,$('bkmsg'))};
@@ -110,7 +112,7 @@ $('bkload').onclick=()=>{
 let wipeArmed=0;
 $('wipe').onclick=()=>{
   if(!wipeArmed){wipeArmed=1;$('wipe').textContent='Tap again to erase';setTimeout(()=>{wipeArmed=0;$('wipe').textContent='Reset'},4000);return}
-  ['ninersTrophies','ninersBattle','ninersQuizBest','ninersFG','ninersWatched','ninersSeen','ninersEco','ninersGaunt','ninersBlitzBest','ninersChal','ninersQotd','ninersLivePick','ninersErrs'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['ninersTrophies','ninersBattle','ninersQuizBest','ninersFG','ninersWatched','ninersSeen','ninersEco','ninersGaunt','ninersBlitzBest','ninersChal','ninersQotd','ninersLivePick','ninersErrs','ninersOnline','ninersDev'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   got={};drawTro();B.wins=B.losses=0;K.best=0;Q.best=0;watched[0]=watched[1]=0;seen.clear();render();kHud();
   wipeArmed=0;$('wipe').textContent='Progress erased';setTimeout(()=>location.reload(),600);
 };

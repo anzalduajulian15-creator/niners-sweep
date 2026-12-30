@@ -13,7 +13,7 @@ Organized like a phone app, with five tabs:
 - **Home:** a daily dashboard (next game, free spin, challenges, Pick'em, friend challenges, Question of the Day) and both Seattle wins on a jumbotron with play-by-play replays and box scores
 - **Game Day:** live 49ers and NFL scores from ESPN, live game mode (win probability, drives, scoring plays, "who scores next" calls), Pick'em predictions, the season tracker, live NFC West standings, and links to official tickets and gear
 - **Play:** a battle simulator with a five-round Gauntlet, a field goal timing game, and Classic and 60-second Blitz trivia
-- **Rewards:** gold, Fan XP and levels, a daily streak, daily challenges, a prize wheel, the Fan Pass, the Gold Shop and a trophy case
+- **Rewards:** weekly and all-time leaderboards, gold, Fan XP and levels, a daily streak, daily challenges, a prize wheel, the Fan Pass, the Gold Shop and a trophy case
 - **More:** highlights, player facts, team facts, history, Help, Settings (sound, reduced motion, larger text, progress transfer) and the legal pages
 
 ### The Gold Rush Saga (`/gold-rush`)
@@ -37,8 +37,12 @@ niners/
   js/gameday.js       ESPN scores, league ticker, standings, Pick'em
   js/live.js          live game mode
   js/social.js        friend challenges and Question of the Day
+  js/online.js        leaderboards, Pick'em standings, progress sync and device linking
   js/app.js           screens and navigation, Today screen, settings, startup
   sw.js               offline support (bump its version on every release)
+supabase/
+  schema.sql          the leaderboard and sync database (Supabase)
+  README.md           owner's guide: hiding names, removing scores
 tests/
   smoke.py            browser tests, run on every push
   espn-check.mjs      daily check that ESPN's feeds haven't changed
@@ -54,7 +58,7 @@ Both apps work offline after the first visit.
 
 ## Privacy
 
-No accounts, ads, analytics or tracking. Progress is saved only on your device. See [PRIVACY.md](PRIVACY.md).
+No accounts, ads, analytics or tracking. Progress is saved on your device; leaderboards and sync are optional. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 

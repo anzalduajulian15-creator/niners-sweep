@@ -15,6 +15,68 @@ URL = f'http://localhost:{PORT}/niners/index.html'
 FAILS = []
 
 
+class FakeSupabase:
+    """Stands in for the Supabase functions so tests never touch the real leaderboards."""
+    def __init__(self):
+        self.dev, self.prof, self.codes, self.n = {}, {}, {}, 0
+    def device(self, sec):
+        if not sec or len(sec) < 32: raise ValueError('bad device key')
+        if sec not in self.dev:
+            self.n += 1; pid = f'p{self.n}'
+            self.prof[pid] = {'name': None, 'scores': {}, 'w': 0, 'l': 0, 'data': None, 'at': None}
+            self.dev[sec] = pid
+        return self.dev[sec]
+    def board(self, rows, me):
+        rows.sort(key=lambda r: -r[1])
+        top = [{'r': i + 1, 'n': self.prof[p]['name'], 's': v, 'me': p == me} for i, (p, v) in enumerate(rows)]
+        mine = next(({'r': t['r'], 's': t['s']} for t in top if t['me']), None)
+        return {'top': top[:25], 'me': mine, 'count': len(top), 'week': '2026-12-28'}
+    def call(self, fn, b):
+        sec = b.get('p_secret')
+        if fn == 'ns_set_name':
+            pid = self.device(sec); n = b['p_name'].strip()
+            if len(n) < 2: raise ValueError('Names need 2 to 20 characters.')
+            if any(q['name'] and q['name'].lower() == n.lower() and k != pid for k, q in self.prof.items()): raise ValueError('That name is taken. Try another.')
+            self.prof[pid]['name'] = n; return {'name': n}
+        if fn == 'ns_submit':
+            pid = self.device(sec); sc = self.prof[pid]['scores']; g = b['p_game']
+            if b['p_score'] > {'blitz': 3000, 'gaunt': 5, 'kick': 80}[g]: raise ValueError('score out of range')
+            sc[g] = max(sc.get(g, 0), b['p_score']); return {'ok': True}
+        if fn == 'ns_board':
+            me = self.dev.get(sec)
+            return self.board([(k, q['scores'][b['p_game']]) for k, q in self.prof.items() if q['name'] and b['p_game'] in q['scores']], me)
+        if fn == 'ns_pickem':
+            pid = self.device(sec); self.prof[pid]['w'], self.prof[pid]['l'] = b['p_w'], b['p_l']; return {'ok': True}
+        if fn == 'ns_pickem_board':
+            return {'top': [], 'me': None, 'count': 0}
+        if fn == 'ns_save_progress':
+            pid = self.device(sec); self.n += 1; at = f'2026-12-30T23:{self.n % 60:02d}:00Z'
+            self.prof[pid]['data'], self.prof[pid]['at'] = b['p_data'], at; return {'at': at}
+        if fn == 'ns_load_progress':
+            q = self.prof[self.device(sec)]; return {'data': q['data'], 'at': q['at'], 'name': q['name']}
+        if fn == 'ns_link_create':
+            self.codes['ABC234'] = self.device(sec); return {'code': 'ABC234', 'expires': '2026-12-31T00:00:00Z'}
+        if fn == 'ns_link_claim':
+            pid = self.codes.pop(b['p_code'].upper(), None)
+            if not pid: raise ValueError('That code is wrong or expired.')
+            self.device(sec); self.dev[sec] = pid; q = self.prof[pid]
+            return {'name': q['name'], 'data': q['data'], 'at': q['at']}
+        raise ValueError('unknown function')
+
+
+FAKE = FakeSupabase()
+
+
+async def supabase_route(route, req=None):
+    req = route.request
+    fn = req.url.rsplit('/', 1)[-1]
+    try:
+        body = json.dumps(FAKE.call(fn, json.loads(req.post_data or '{}'))); status = 200
+    except ValueError as e:
+        body = json.dumps({'message': str(e)}); status = 400
+    await route.fulfill(status=status, body=body, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'})
+
+
 def check(name, ok, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (f'  ({detail})' if detail and not ok else ''))
     if not ok:
@@ -29,6 +91,7 @@ async def mock(page, board='board_live.json', summary='summary_live.json'):
     for pat, f in [('**/teams/sf/schedule', 'schedule.json'), ('**/nfl/scoreboard', board),
                    ('**/standings?level=3', 'stand.json'), ('**/nfl/summary*', summary)]:
         await page.route(pat, lambda r, req=None, f=f: reply(r, f))
+    await page.route('**/rest/v1/rpc/*', supabase_route)
 
 
 async def close_modals(page):
@@ -122,7 +185,53 @@ async def run(browser, label, viewport, ua=None):
     await page.wait_for_timeout(900)
     await close_modals(page)
     check(f'{label}: backup code restores progress', await page.evaluate('E2.coins') > 1)
-    check(f'{label}: report details include version', 'v6.' in await page.evaluate('bugDetails()'))
+    check(f'{label}: report details include version', 'v7.' in await page.evaluate('bugDetails()'))
+
+    # Leaderboards: nothing uploads before a name is picked
+    before = len(FAKE.dev)
+    await page.evaluate("onlineScore('blitz',640)")
+    await page.wait_for_timeout(300)
+    check(f'{label}: no upload before choosing a name', len(FAKE.dev) == before)
+    await page.evaluate("location.hash='#boards'")
+    await page.wait_for_timeout(400)
+    check(f'{label}: leaderboards open on Rewards', 'boards' in (await page.evaluate(VISIBLE)).split(','))
+    await page.fill('#brdname', f'Tester {label}')
+    await page.click('#brdgo')
+    await page.wait_for_timeout(900)
+    board = await page.evaluate("document.getElementById('brdlist').innerText")
+    check(f'{label}: saved score shows on board after naming', f'Tester {label} (you)' in board and '640' in board, board[:120])
+    check(f'{label}: name form hides once named', await page.evaluate("document.getElementById('brdform').hidden"))
+    await page.click('#brdren')
+    await page.fill('#brdname', 'Tester desk')
+    await page.click('#brdgo')
+    await page.wait_for_timeout(500)
+    if label != 'desktop':
+        msg = await page.evaluate("document.getElementById('brdmsg').textContent"); check(f'{label}: taken name is refused', 'taken' in msg, msg + ' / ' + str([q['name'] for q in FAKE.prof.values()]))
+
+    # Progress sync and device linking
+    await page.evaluate("location.hash='#settings'")
+    await page.wait_for_timeout(300)
+    await page.click('#s_sync')
+    await page.wait_for_timeout(700)
+    check(f'{label}: sync turns on', await page.evaluate('ON.sync') and 'On' in await page.evaluate("document.getElementById('syncstat').textContent"))
+    await page.click('#linkget')
+    await page.wait_for_timeout(600)
+    check(f'{label}: link code shown', 'ABC234' in await page.evaluate("document.getElementById('linkmsg').textContent"))
+    coins = await page.evaluate('E2.coins')
+    ctx2 = await browser.new_context(viewport=viewport, **({'user_agent': ua} if ua else {}))
+    other = await ctx2.new_page()
+    await mock(other)
+    await other.goto(URL + '#settings')
+    await other.wait_for_timeout(900)
+    await close_modals(other)
+    await other.click('#s_sync')
+    await other.wait_for_timeout(600)
+    await other.click('#linkin2')
+    await other.fill('#linkin', 'abc234')
+    await other.click('#linkuse')
+    await other.wait_for_timeout(2500)
+    check(f'{label}: linked device gets the same progress', await other.evaluate('E2.coins') == coins, f"{await other.evaluate('E2.coins')} vs {coins}")
+    await ctx2.close()
 
     sw = await page.evaluate('document.documentElement.scrollWidth')
     check(f'{label}: no sideways scrolling', sw <= viewport['width'], str(sw))

@@ -87,7 +87,7 @@ function end(){
   if(B.hp[0]>0&&B.hp[1]>0)return false;
   B.over=true;autoId=0;const win=B.hp[1]<=0;
   win?B.wins++:B.losses++;saveB();
-  if(B.mode==='gaunt'){const reached=win?B.round:B.round-1;if(reached>gBest){gBest=reached;store.set('ninersGaunt',gBest)}chalCheck('gaunt',reached)}
+  if(B.mode==='gaunt'){const reached=win?B.round:B.round-1;if(reached>gBest){gBest=reached;store.set('ninersGaunt',gBest)}chalCheck('gaunt',reached);if(reached>0)onlineScore('gaunt',reached)}
   showBanner();
   say(win?'The Gold Miner takes it. Niners win the battle!':'The Storm Hawk steals this one. Run it back!');
   const GT=TIERS[B.round-1],gm=B.mode==='gaunt',payW=gm?GT.pay:[30,60,100][B.diff],payX=gm?Math.round(GT.pay*1.2):[40,70,120][B.diff];

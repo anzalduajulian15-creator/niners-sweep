@@ -1,6 +1,6 @@
 /* Niners Sweep · Version number and on-device error log. Loaded first so it can catch errors in every other file.
    Errors stay on this device. They only leave it if the player taps "Report a problem" and chooses to submit the GitHub issue. */
-const APP_VERSION='6.0.0';
+const APP_VERSION='7.0.0';
 const ERR_KEY='ninersErrs';
 function logErr(msg,src,line){
   try{

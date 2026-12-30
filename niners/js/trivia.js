@@ -108,7 +108,7 @@ function blEnd(){
   BL.on=false;clearInterval(BL.timer);
   if(BL.score>BL.best){BL.best=BL.score;store.set('ninersBlitzBest',BL.best)}
   if(BL.score>=200){unlock('blitz');boom()}
-  chalCheck('blitz',BL.score);
+  chalCheck('blitz',BL.score);onlineScore('blitz',BL.score);
   const pay=Math.round(BL.score/5);if(pay)earn(pay,Math.round(BL.score/4));
   sfx.win();drawBlitz();
 }

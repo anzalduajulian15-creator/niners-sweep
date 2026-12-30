@@ -41,7 +41,7 @@ async function kAction(){
       res.textContent=`GOOD! ${K.dist} yards`;res.className='kres show good';sfx.td();if(K.dist>=44)unlock('fg44');if(K.dist>=55){unlock('fg55');boom()}K.dist+=5}
     else{K.miss++;res.textContent=!strong?'SHORT!':off<0?'WIDE LEFT!':'WIDE RIGHT!';res.className='kres show miss';sfx.miss()}
     await sleep(1300);
-    if(K.miss>=K.maxMiss){K.phase='over';chalCheck('kick',K.bestRun||0);kHud();return}
+    if(K.miss>=K.maxMiss){K.phase='over';chalCheck('kick',K.bestRun||0);onlineScore('kick',K.bestRun||0);kHud();return}
     kNewKick();K.phase='aim';K.t0=performance.now();kHud();kStart();
   }
 }

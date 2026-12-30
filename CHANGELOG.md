@@ -1,5 +1,13 @@
 # Changelog
 
+## v7 — Dec 30, 2026
+
+- Leaderboards: weekly and all-time top 25 for Trivia Blitz, the Gauntlet and field goals, plus season Pick'em standings, with your own rank. Opt in by picking a name; offline scores upload later.
+- Progress sync: turn it on in Settings to keep your progress online, then link another phone or computer with a 6-letter code. No email or password.
+- Server checks reject impossible scores, limit how often scores can be posted, filter offensive names and block duplicate names
+- Privacy policy, Terms of Use and Help updated for the online features
+- `supabase/` folder documents the database setup and the owner's moderation commands
+
 ## v6 — Dec 30, 2026
 
 - Friend challenges: send a link from Trivia Blitz, the Gauntlet or the Field Goal game; your friend gets your score as the target, and beating it pays 150 gold and a new trophy. No accounts or server needed.

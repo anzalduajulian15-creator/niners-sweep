@@ -509,3 +509,22 @@ nav:not(.btabs){padding-top:env(safe-area-inset-top)}
 .sps li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
 .sps li.sf{background:rgba(200,16,46,.18)}.spq{color:var(--gold2);font-weight:800;white-space:nowrap}.sps li b{grid-column:2;color:var(--mute);font-weight:600;font-size:13px}
 html.rm .wpb i{transition:none}
+
+/* ---------- v7: leaderboards and sync ---------- */
+.brdtabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.brdme p{margin:0}.gold{color:var(--gold2)}
+.linkbtn{border:0;background:none;color:var(--gold2);text-decoration:underline;padding:0;font:inherit;cursor:pointer;min-height:0}
+.brdform{margin:12px 0;display:grid;gap:6px}.brdform label{font-weight:800}
+.brdform input,#linkin{min-height:46px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);padding:0 14px;font:inherit;font-size:17px;flex:1;min-width:0}
+.brdform input:focus,#linkin:focus{border-color:var(--gold);outline:none}
+.bnote{color:var(--mute);font-size:14px;margin:6px 0 0}.bmsg{color:var(--gold2);font-size:15px;min-height:1em}
+.brd{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.brd li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--night2);border:1px solid var(--line)}
+.brd .br{font-family:Graduate,serif;font-size:18px;color:var(--mute);text-align:center}
+.brd .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.brd b{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--gold2)}
+.brd li.t1 .br{color:#ffd34d}.brd li.t2 .br{color:#d8d8d8}.brd li.t3 .br{color:#d9905a}
+.brd li.me{border-color:var(--gold);background:rgba(255,200,60,.1)}
+.lcode{font-family:Graduate,serif;font-size:22px;letter-spacing:.12em;color:var(--gold2)}
+#linkrow{display:grid;gap:8px;margin-top:12px}#linkenter{margin:0}
+.brdform .row3{display:flex;gap:10px;flex-wrap:wrap}

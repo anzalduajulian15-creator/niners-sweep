@@ -158,6 +158,16 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><h3 id="mt"></h3><div class="big" id="mbig"></div><p id="mp"></p><button class="btn" id="mok">Let's go</button></div></div>
 
 
+<section id="boards" aria-labelledby="brdh">
+  <div class="wrap">
+    <div class="trhead"><div><h2 id="brdh">Leaderboards</h2><p class="lead" id="brdsub"></p></div><button class="ghost" id="brdre">Refresh</button></div>
+    <div class="brdtabs"><div class="seg" id="brdgame"><button data-g="blitz" aria-pressed="true">Trivia Blitz</button><button data-g="gaunt" aria-pressed="false">Gauntlet</button><button data-g="kick" aria-pressed="false">Field goals</button><button data-g="pickem" aria-pressed="false">Pick'em</button></div>
+    <div class="seg" id="brdper"><button data-p="week" aria-pressed="true">This week</button><button data-p="all" aria-pressed="false">All time</button></div></div>
+    <div class="brdme box2" id="brdme"></div>
+    <div class="brdform" id="brdform"><label for="brdname">Leaderboard name</label><div class="row3"><input id="brdname" maxlength="20" autocomplete="nickname" placeholder="2 to 20 letters or numbers"><button class="btn" id="brdgo">Save name</button></div><p class="bnote">Everyone can see this name. Don't use your real full name.</p><div id="brdmsg" aria-live="polite" class="bmsg"></div></div>
+    <div id="brdlist" aria-live="polite"></div>
+  </div>
+</section>
 <section class="sum" id="summary">
   <div class="wrap">
     <h2>Two wins, six points to spare</h2>
@@ -444,6 +454,7 @@
     <details class="faq" open><summary>Battle</summary><p>You're the Gold Miner. Pick a play each turn: runs are reliable, deep bombs are risky, pass rushes can sack the Storm Hawk so it loses a turn, and a goal-line stand halves the next hit. Hits fill your hype meter; when it's full, use Faithful Fury. Quick battle has three difficulty levels. Gauntlet is five rounds in a row against tougher Hawks, ending with a Legend boss. On a keyboard, press 1 to 6 to pick a play.</p></details>
     <details class="faq"><summary>Kicking game</summary><p>Tap once to lock your aim (stop the white line in the green zone), then tap again to lock your power (stop the bar past the green line). Each make moves you back 5 yards. Wind starts at 35 yards. Three misses ends the session; an Extra life power-up gives you a fourth.</p></details>
     <details class="faq"><summary>Trivia</summary><p>Classic is 10 questions from a bank of 43. Blitz is 60 seconds of rapid fire: three right in a row doubles your points, six triples them, and a wrong answer costs 3 seconds. The 50/50 power-up removes two wrong answers in Classic.</p></details>
+    <details class="faq"><summary>Leaderboards</summary><p>Go to Rewards and scroll to Leaderboards. Pick a name and your best Trivia Blitz, Gauntlet and field goal scores post automatically, along with your Pick'em record. Weekly boards reset Monday at midnight Eastern; all-time boards never reset. Played offline? Your best scores upload next time you're online. Names are public, so use a nickname.</p></details>
     <details class="faq"><summary>Friend challenges</summary><p>After a Trivia Blitz run, a Gauntlet run or a Field Goal game, tap Challenge a friend to send a link. When your friend opens it, your score becomes their target on the Today screen. Beat a friend's score to win 150 gold and the Rivalry week trophy, then send one back. The link shows your score and fan name, and nothing else.</p></details>
     <details class="faq"><summary>Question of the Day</summary><p>One new question every day on the Today screen. A right answer pays 50 gold, plus 10 more for each day in a row you get it right (up to 100).</p></details>
     <details class="faq"><summary>Live game mode</summary><p>While the 49ers are playing, Game Day shows ESPN's win probability, the current drive and every scoring play. Call who scores next: a right call pays 60 gold, and you can make a new call after each score. After the game, it shows a recap for a few hours.</p></details>
@@ -454,7 +465,7 @@
     <details class="faq"><summary>Android</summary><p>Open this site in Chrome, tap the three-dot menu, then tap Install app or Add to Home screen.</p></details>
     <h3>FAQ</h3>
     <details class="faq"><summary>Is this an official 49ers or NFL app?</summary><p>No. Niners Sweep is a free, unofficial fan project. It isn't affiliated with, endorsed by or sponsored by the NFL, the San Francisco 49ers, the Seattle Seahawks or ESPN.</p></details>
-    <details class="faq"><summary>Where is my progress saved?</summary><p>Only on this device, in this browser. Nothing is uploaded. To move your progress to another phone or browser, use Settings &gt; Transfer progress.</p></details>
+    <details class="faq"><summary>Where is my progress saved?</summary><p>On this device, in this browser. If you turn on Settings &gt; Sync progress online, a copy is also saved online so you can link your other devices: tap Get a code on one, then Enter a code on the other. Without sync, you can still move progress with a backup code in Settings &gt; Transfer progress.</p></details>
     <details class="faq"><summary>Why don't I see live scores?</summary><p>Live scores need an internet connection and load from ESPN's public scoreboard. If you're offline or ESPN is slow, Game Day shows the saved schedule and updates on its own once it can connect. Scores can lag the real game by a little.</p></details>
     <details class="faq"><summary>I cleared my browser and lost my progress. Can I get it back?</summary><p>Only if you saved a backup code first in Settings. Because nothing is stored online, there's no way to recover progress without one.</p></details>
     <details class="faq"><summary>How do I report a bug or suggest a feature?</summary><p>For a bug, go to Settings and tap Report a problem: it fills in your app version and any recent errors for you. You can also open an issue on the project's GitHub page: <a href="https://github.com/anzalduajulian15-creator/niners-sweep/issues">github.com/anzalduajulian15-creator/niners-sweep/issues</a>.</p></details>
@@ -469,6 +480,17 @@
       <div class="srow"><div><b>Sound effects</b><span>Crowd noise, hits and the win jingle.</span></div><button class="sw" role="switch" id="s_snd" aria-checked="false" aria-label="Sound effects"></button></div>
       <div class="srow"><div><b>Reduce motion</b><span>Turns off shaking, confetti and spinning effects.</span></div><button class="sw" role="switch" id="s_rm" aria-checked="false" aria-label="Reduce motion"></button></div>
       <div class="srow"><div><b>Larger text</b><span>Makes everything a little bigger.</span></div><button class="sw" role="switch" id="s_big" aria-checked="false" aria-label="Larger text"></button></div>
+      <div class="bk" id="syncbox">
+        <div class="srow" style="padding:0;border:0"><div><b>Sync progress online</b><span>Saves your gold, level, items and trophies online so you can link your other phone or computer. No email or password.</span></div><button class="sw" role="switch" id="s_sync" aria-checked="false" aria-label="Sync progress online"></button></div>
+        <p class="bnote" id="syncstat"></p><div id="syncmsg" aria-live="polite" class="bmsg"></div>
+        <div id="linkrow" hidden>
+          <b>Link another device</b>
+          <span style="display:block;color:var(--mute);font-size:15px;margin-top:2px">Get a code here, then enter it on your other device. Both will share the same progress and leaderboard name. The other device's own progress gets replaced.</span>
+          <div class="row3"><button class="btn" id="linkget">Get a code</button><button class="ghost" id="linkin2">Enter a code</button></div>
+          <div class="row3" id="linkenter" hidden><input id="linkin" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="6-letter code" aria-label="Link code"><button class="btn" id="linkuse">Link this device</button></div>
+          <div id="linkmsg" aria-live="polite" class="bmsg"></div>
+        </div>
+      </div>
       <div class="bk">
         <b>Transfer progress</b>
         <span style="display:block;color:var(--mute);font-size:15px;margin-top:2px">Copy your backup code here, then paste it on your other phone or browser and tap Restore. It includes your gold, level, items, trophies, records and picks.</span>
@@ -498,6 +520,8 @@
     <p>The app is free and provided "as is," without warranties of any kind. Scores, schedules, standings and other information may be delayed, incomplete or wrong; don't rely on them for anything important. The app may change, break or be taken down at any time.</p>
     <h4>Gold, XP and rewards</h4>
     <p>Gold, Fan XP, levels, items and trophies are for entertainment only. They have no real-world or cash value, can't be purchased, sold, traded or redeemed, and can be lost if you clear your browser data. Pick'em is a free prediction game with no entry fee, prizes or wagering of any kind.</p>
+    <h4>Leaderboards</h4>
+    <p>Pick a name that's friendly and isn't someone else's real name, a slur, or offensive. Play fairly: don't edit the app, your saved data or network requests to post scores you didn't earn. The owner can hide names, remove scores or reset the leaderboards at any time without notice.</p>
     <h4>Outside links</h4>
     <p>The app links to other websites, such as official ticket and team stores. Those sites aren't run by this project; their own terms and privacy policies apply, and any purchase you make there is between you and them.</p>
     <h4>Fair use</h4>
@@ -507,9 +531,18 @@
 
     <h3 id="privacy">Privacy Policy</h3>
     <h4>The short version</h4>
-    <p>Niners Sweep has no accounts, no ads, no analytics and no tracking cookies. It doesn't collect or sell your personal information.</p>
+    <p>Niners Sweep has no accounts, no ads, no analytics and no tracking cookies. It doesn't sell your information. The leaderboards and sync are optional, and they store only what's described below.</p>
     <h4>What's stored, and where</h4>
-    <p>Your progress (gold, XP, items, trophies, records, picks, fan name and settings) is saved in your browser's local storage on your device. It never leaves your device unless you copy a backup code, share a score or send a friend challenge yourself. You can erase it anytime in Settings &gt; Reset progress, or by clearing your browser's site data.</p>
+    <p>Your progress (gold, XP, items, trophies, records, picks, fan name and settings) is saved in your browser's local storage on your device. It doesn't leave your device unless you copy a backup code, share a score, send a friend challenge, or use the optional leaderboards or sync. You can erase it anytime in Settings &gt; Reset progress, or by clearing your browser's site data.</p>
+    <h4>Leaderboards and sync (optional)</h4>
+    <p>These stay off until you pick a leaderboard name or turn on sync.</p>
+    <ul>
+      <li><b>Leaderboard name:</b> stored online and shown publicly next to your scores. Don't use your real full name.</li>
+      <li><b>Scores:</b> once you've picked a name, your best Trivia Blitz, Gauntlet and field goal scores and your Pick'em record are stored online and shown publicly.</li>
+      <li><b>Sync:</b> if you turn it on, a copy of your game progress (gold, XP, level, items, trophies, records, picks, fan name and settings) is stored online for your linked devices. Your error log isn't included.</li>
+      <li><b>Device key:</b> your device makes a random key that stays on it; the database stores only a scrambled version (a SHA-256 hash). No accounts, emails or passwords.</li>
+    </ul>
+    <p>This data is stored by Supabase in the United States, under the Supabase Privacy Policy. Supabase receives normal request information such as your IP address; the app doesn't store IP addresses or locations. To delete your online data, open an issue on the project's GitHub page with your leaderboard name. Names that break the Terms may be hidden, and impossible scores removed.</p>
     <h4>Friend challenges</h4>
     <p>A friend challenge link contains the game, your score and your fan name (if you set one), so anyone who opens it can see those. Nothing is uploaded; the link itself carries the information.</p>
     <h4>Error log and problem reports</h4>
@@ -517,11 +550,12 @@
     <h4>Services the app connects to</h4>
     <ul>
       <li><b>GitHub Pages</b> hosts the app. Like any website host, GitHub may log basic request data such as your IP address. See GitHub's privacy statement.</li>
+      <li><b>Supabase</b> stores the optional leaderboards and synced progress (see above).</li>
       <li><b>ESPN's public scoreboard</b> provides live scores, schedules, standings and live game details. Your browser requests this data directly, so ESPN receives normal request information such as your IP address.</li>
     </ul>
     <p>Links to ticket and team stores take you to those companies' own sites, with their own privacy policies.</p>
     <h4>Children</h4>
-    <p>The app is for a general audience and doesn't knowingly collect information from anyone, including children.</p>
+    <p>The app is for a general audience and doesn't ask for anyone's age, email, real name or contact details. Leaderboard names are public, so kids should use a nickname, with a parent's okay.</p>
     <h4>Questions</h4>
     <p>Open an issue on the project's <a href="https://github.com/anzalduajulian15-creator/niners-sweep/issues">GitHub page</a>.</p>
 
@@ -577,6 +611,7 @@ SOFTWARE.</pre>
 <script src="js/gameday.js"></script>
 <script src="js/live.js"></script>
 <script src="js/social.js"></script>
+<script src="js/online.js"></script>
 <script src="js/app.js"></script>
 <script>if("serviceWorker"in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
 

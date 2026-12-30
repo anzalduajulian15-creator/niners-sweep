@@ -20,6 +20,7 @@ async function loadGD(){
   }catch(e){GD.ok=false}
   GD.tried=true;if(GD.ok)GD.at=Date.now();drawGD();if(typeof curScr!=='undefined'&&curScr==='home')drawDash();resolvePicks();if(GD.ok){syncSeason();loadStandings()}
   if(typeof liveTick==='function')liveTick();
+  if(typeof onlinePickem==='function')onlinePickem();
   clearTimeout(gdTimer);
   const liveNow=GD.ok&&GD.board.some(x=>x.state==='in');
   gdTimer=setTimeout(loadGD,liveNow?30000:300000);
