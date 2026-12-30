@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niners Sweep fan apps</title>
+<link rel="icon" href="niners-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#3a0a12,#0d0507 70%);color:#f7ecdc;font:17px/1.55 Barlow,system-ui,sans-serif;display:grid;place-items:center;padding:32px 20px}
+main{max-width:860px;width:100%}
+h1{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1;margin:0;color:#ffc93a;letter-spacing:.02em}
+p{color:#d9c2a6;max-width:56ch}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+a.app{display:flex;gap:16px;align-items:center;padding:18px;border-radius:18px;text-decoration:none;color:#f7ecdc;background:#1a080c;border:2px solid rgba(216,180,106,.35);transition:transform .15s,border-color .15s}
+a.app:hover,a.app:focus-visible{transform:translateY(-3px);border-color:#ffc93a;outline:none}
+a.app img{width:84px;height:84px;border-radius:20px;flex:none}
+a.app b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;color:#ffc93a;letter-spacing:.02em;line-height:1.05}
+a.app span{color:#d9c2a6;font-size:15px}
+.how{margin-top:28px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);font-size:15px}
+footer{margin-top:24px;font-size:13px;color:#8d7b66}
+</style>
+</head>
+<body>
+<main>
+<h1>Niners fan apps</h1>
+<p>Two free apps celebrating the 49ers sweeping the Seahawks in 2026. Pick one to play.</p>
+<div class="apps">
+  <a class="app" href="niners/"><img src="niners-icon.png" alt=""><div><b>Niners Sweep</b><span>Game replays, season tracker, battle, field goal game, trivia and trophies.</span></div></a>
+  <a class="app" href="gold-rush/"><img src="gold-rush-icon.png" alt=""><div><b>The Gold Rush Saga</b><span>The anime battle-show edition: comic-panel episodes, power-ups and beam clashes.</span></div></a>
+</div>
+<div class="how"><b>Put it on your iPhone:</b> open an app in Safari, tap Share, then Add to Home Screen. On Android, use the Chrome menu and Add to Home screen.</div>
+<footer>Unofficial fan apps with original characters, not affiliated with the NFL or either team.</footer>
+</main>
+</body>
+</html>

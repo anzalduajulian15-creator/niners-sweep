@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Gold Rush Saga</title>
+<meta name="claude:search" content="An anime battle-show edition of a 49ers fan app about sweeping the Seahawks in 2026. Comic-panel episodes replay every scoring play, and a cel-shaded gold miner warrior fights a storm hawk warrior with energy charging, a power-up form, impact frames and a button-mashing beam clash. Also a field goal training game, shuffled trivia, season arc, player files and trophies. Looks like a shonen fight anime title card with speed lines, flame auras and comic sound effects.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#120a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gold Rush Saga">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>nav{padding-top:env(safe-area-inset-top)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#120a0c;--paper:#fff6e6;--gold:#ffc93a;--gold2:#ffe58a;--red:#e0142f;--orange:#ff7a1a;--navy:#0d2a4a;--lime:#8fd14f;--cyan:#5fe0ff;--mute:#d9c2a6;--night:#1a0b10}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bangers,Impact,'Arial Black',sans-serif;font-weight:400;letter-spacing:.02em;line-height:1;margin:0}
+h2{font-size:clamp(40px,7vw,64px);color:var(--gold);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.lead{color:var(--mute);margin:8px 0 22px;max-width:62ch;font-size:17px}
+button{font:800 16px Barlow,sans-serif;min-height:44px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:60px 0;position:relative}
+.cbtn{font:800 16px Barlow,sans-serif;min-height:44px;border:3px solid var(--ink);border-radius:10px;padding:0 20px;background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);text-transform:uppercase;letter-spacing:.03em;transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.cbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.cbtn.red{background:var(--red);color:#fff}.cbtn.wht{background:var(--paper)}.cbtn.blue{background:var(--cyan)}
+.cbtn:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink)}
+.halftone{background-image:radial-gradient(rgba(0,0,0,.18) 1.5px,transparent 1.8px);background-size:9px 9px}
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);flex-wrap:wrap}
+.seg button{border:0;background:var(--paper);color:var(--ink);padding:0 14px;min-height:40px;font-size:15px;text-transform:uppercase}
+.seg button+button{border-left:3px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--gold)}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,1.08)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- art kit: one drawing of each fighter, reused everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heroS" viewBox="0 0 240 280">
+      <g stroke="#14080a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M96 92 Q60 96 30 120 Q50 110 40 140 Q70 112 100 104 Z" fill="#e0142f"/>
+        <path d="M70 108 Q52 118 44 132" fill="none" stroke-width="2.5"/>
+        <path d="M128 186 L150 226 L146 250 L172 252 L170 240 L160 222 L146 182 Z" fill="#1d1418"/>
+        <path d="M144 240 L174 240 L176 256 L140 256 Z" fill="#e8b440"/>
+        <path d="M100 184 L84 224 L60 236 L62 252 L96 252 L100 236 L118 192 Z" fill="#2a1d22"/>
+        <path d="M58 238 L98 238 L100 256 L54 256 Z" fill="#f2c24e"/>
+        <path d="M58 248 L100 248" stroke-width="2.5"/>
+        <path d="M94 168 L146 168 L150 192 L92 192 Z" fill="#2a1d22"/>
+        <rect x="92" y="164" width="58" height="12" rx="2" fill="#f2c24e"/>
+        <rect x="114" y="163" width="14" height="14" rx="2" fill="#fff4c8"/>
+        <path d="M90 100 Q120 88 152 100 L156 168 L88 168 Z" fill="#e0142f"/>
+        <path d="M128 100 Q148 104 152 100 L156 168 L134 168 Z" fill="#a50a22" stroke="none"/>
+        <path d="M90 100 Q120 88 152 100 L156 168 L88 168 Z" fill="none"/>
+        <path d="M120 96 L114 168" fill="none" stroke-width="2.5"/>
+        <path d="M100 104 L108 132 M140 104 L132 132" fill="none" stroke="#f2c24e" stroke-width="5"/>
+        <text x="134" y="155" font-family="Impact,sans-serif" font-size="22" fill="#f2c24e" stroke="#14080a" stroke-width="1.2" text-anchor="middle">49</text>
+        <path d="M150 104 Q176 110 188 132 L178 140 Q166 124 146 122 Z" fill="#c80f28"/>
+        <circle cx="190" cy="138" r="12" fill="#f0c49a"/>
+        <path d="M184 132 Q192 130 198 136" fill="none" stroke-width="2"/>
+        <path d="M92 104 Q70 120 66 146 L78 150 Q84 128 100 118 Z" fill="#e0142f"/>
+        <rect x="56" y="70" width="9" height="100" rx="3" fill="#8a4e24" transform="rotate(-28 60 150)"/>
+        <path d="M20 66 Q52 40 92 56 L90 66 Q56 54 26 76 Z" fill="var(--pick,#cfd8e0)" transform="rotate(-28 60 150)"/>
+        <path d="M26 72 Q56 54 90 64" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-28 60 150)"/>
+        <circle cx="72" cy="150" r="11" fill="#f0c49a"/>
+        <path d="M110 84 L132 84 L130 98 L112 98 Z" fill="#e0a77c"/>
+        <path d="M94 50 Q96 20 122 18 Q148 20 150 50 Q150 74 138 86 Q122 96 106 86 Q94 74 94 50 Z" fill="#f0c49a"/>
+        <path d="M138 40 Q150 52 148 64 Q146 78 138 86 Q130 90 126 90 Q140 74 138 40 Z" fill="#d9a57c" stroke="none"/>
+        <path d="M94 48 L86 62 L98 58 L92 74 L102 64 Z" fill="#2a1408"/>
+        <path d="M150 48 L158 60 L148 58 L152 72 L142 62 Z" fill="#2a1408"/>
+        <path d="M88 44 Q90 6 122 6 Q154 6 156 44 Z" fill="#f2c24e"/>
+        <path d="M128 8 Q154 10 156 44 L138 44 Q140 20 128 8 Z" fill="#c99a2e" stroke="none"/>
+        <path d="M88 44 Q90 6 122 6 Q154 6 156 44 Z" fill="none"/>
+        <rect x="80" y="40" width="84" height="10" rx="4" fill="#d6a43a"/>
+        <circle cx="122" cy="24" r="10" fill="var(--lamp,#fffbe0)"/>
+        <circle cx="122" cy="24" r="5" fill="#ffe77a" stroke="none"/>
+        <path d="M102 56 L118 62" stroke-width="4"/>
+        <path d="M142 56 L128 62" stroke-width="4"/>
+        <path d="M104 62 Q111 58 118 64 L117 72 Q110 74 104 70 Z" fill="#fff"/>
+        <path d="M140 62 Q133 58 127 64 L128 72 Q134 74 140 70 Z" fill="#fff"/>
+        <circle cx="113" cy="67" r="3.6" fill="var(--eye,#7a2a10)" stroke="none"/>
+        <circle cx="131" cy="67" r="3.6" fill="var(--eye,#7a2a10)" stroke="none"/>
+        <circle cx="114.4" cy="65.6" r="1.2" fill="#fff" stroke="none"/>
+        <circle cx="132.4" cy="65.6" r="1.2" fill="#fff" stroke="none"/>
+        <path d="M122 70 L120 78 L124 78" fill="none" stroke-width="2"/>
+        <path d="M114 84 Q122 80 130 84 Q124 88 114 84 Z" fill="#7a1010" stroke-width="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="hawkS" viewBox="0 0 240 280">
+      <g stroke="#0a0c14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M110 100 Q60 60 8 70 Q30 80 24 96 Q44 92 40 112 Q60 104 62 124 Q80 112 96 132 Z" fill="#5b6f80"/>
+        <path d="M24 96 Q60 96 96 124 M40 112 Q68 110 96 132" fill="none" stroke-width="2.5"/>
+        <path d="M130 100 Q180 60 232 70 Q210 80 216 96 Q196 92 200 112 Q180 104 178 124 Q160 112 144 132 Z" fill="#5b6f80"/>
+        <path d="M216 96 Q180 96 144 124 M200 112 Q172 110 144 132" fill="none" stroke-width="2.5"/>
+        <path d="M190 72 Q212 70 232 70 Q214 78 216 96 Q200 82 190 72 Z" fill="#3c4c5a" stroke="none"/>
+        <path d="M100 186 L92 230 L108 232 L116 190 Z" fill="#0d2440"/>
+        <path d="M126 190 L134 232 L150 230 L142 186 Z" fill="#0d2440"/>
+        <path d="M88 230 L78 252 M96 232 L94 254 M104 232 L110 252" stroke="#f0a820" stroke-width="7"/>
+        <path d="M136 232 L130 252 M144 232 L146 254 M150 230 L162 250" stroke="#f0a820" stroke-width="7"/>
+        <path d="M86 100 Q120 86 154 100 L150 176 L90 176 Z" fill="#0d2a4a"/>
+        <path d="M126 92 Q146 94 154 100 L150 176 L130 176 Z" fill="#081a30" stroke="none"/>
+        <path d="M86 100 Q120 86 154 100 L150 176 L90 176 Z" fill="none"/>
+        <path d="M86 100 L102 140 L120 132 L138 140 L154 100" fill="none" stroke="#8fd14f" stroke-width="5"/>
+        <rect x="88" y="168" width="64" height="14" rx="3" fill="#8fd14f"/>
+        <text x="120" y="162" font-family="Impact,sans-serif" font-size="22" fill="#fff" stroke="#0a0c14" stroke-width="1.2" text-anchor="middle">12</text>
+        <path d="M78 96 Q90 84 104 96 L98 112 Q84 112 78 96 Z" fill="#8fd14f"/>
+        <path d="M162 96 Q150 84 136 96 L142 112 Q156 112 162 96 Z" fill="#8fd14f"/>
+        <path d="M84 108 Q70 130 72 152 L84 152 Q86 132 96 118 Z" fill="#0d2a4a"/>
+        <path d="M70 152 L62 166 M76 154 L74 170 M82 154 L86 168" stroke="#f0a820" stroke-width="5"/>
+        <path d="M156 108 Q170 130 168 152 L156 152 Q154 132 144 118 Z" fill="#0d2a4a"/>
+        <path d="M170 152 L178 166 M164 154 L166 170 M158 154 L154 168" stroke="#f0a820" stroke-width="5"/>
+        <path d="M90 56 Q92 18 122 16 Q152 18 154 56 Q152 84 122 92 Q92 84 90 56 Z" fill="#eef1f4"/>
+        <path d="M138 24 Q154 36 154 56 Q152 80 132 90 Q146 64 138 24 Z" fill="#c8d0d8" stroke="none"/>
+        <path d="M90 56 Q92 18 122 16 Q152 18 154 56 Q152 84 122 92 Q92 84 90 56 Z" fill="none"/>
+        <path d="M104 22 L96 2 L112 16 L118 0 L124 16 L136 2 L134 22 Z" fill="var(--crest,#3c4c5a)"/>
+        <path d="M92 50 Q122 36 152 50 L150 62 Q122 52 94 62 Z" fill="#3c4c5a"/>
+        <path d="M98 56 L116 64 L114 70 Q104 70 98 64 Z" fill="var(--eyew,#ffd23a)"/>
+        <path d="M146 56 L128 64 L130 70 Q140 70 146 64 Z" fill="var(--eyew,#ffd23a)"/>
+        <circle cx="109" cy="65" r="2.8" fill="var(--eye,#111)" stroke="none"/>
+        <circle cx="135" cy="65" r="2.8" fill="var(--eye,#111)" stroke="none"/>
+        <path d="M108 72 Q122 66 136 72 Q132 90 122 102 Q116 90 108 72 Z" fill="#f0a820"/>
+        <path d="M122 102 Q118 94 116 86 L128 86 Q126 94 122 102 Z" fill="#c07810" stroke="none"/>
+        <path d="M108 72 Q122 66 136 72 Q132 90 122 102 Q116 90 108 72 Z" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="auraS" viewBox="0 0 240 280">
+      <path d="M120 0 C140 40 170 30 176 70 C190 50 214 70 206 110 C224 100 236 140 222 176 C238 180 238 230 216 262 L24 262 C2 230 2 180 18 176 C4 140 16 100 34 110 C26 70 50 50 64 70 C70 30 100 40 120 0Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:4px solid var(--gold)}
+nav .wrap{display:flex;gap:4px;align-items:center;height:58px}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav .links::-webkit-scrollbar{display:none}
+nav .brand{flex:none;font-family:Bangers,sans-serif;font-size:24px;color:var(--gold);margin-right:8px;letter-spacing:.04em}
+@media(max-width:600px){nav .brand{display:none}}
+nav a{flex:none;color:var(--paper);text-decoration:none;font-family:Bangers,sans-serif;font-size:20px;letter-spacing:.04em;padding:6px 10px;border-radius:6px}
+nav a:hover,nav a.on{background:var(--red);color:#fff}
+#snd{flex:none;border:2px solid var(--gold);background:transparent;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;margin-left:6px;text-transform:uppercase}
+#snd[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:40;width:max-content;max-width:calc(100vw - 32px);display:flex;gap:12px;align-items:center;padding:12px 18px;transition:transform .35s}
+.toast.show{transform:translate(-50%,0)}
+.toast .ic{font-family:Bangers,sans-serif;font-size:34px;color:var(--red)}
+.toast b{display:block;font-family:Bangers,sans-serif;font-size:22px;letter-spacing:.03em}
+</style>
+<nav aria-label="Sections"><div class="wrap">
+  <span class="brand">GOLD RUSH SAGA</span>
+  <div class="links">
+    <a href="#title">Title</a><a href="#episodes">Episodes</a><a href="#battle">Battle</a><a href="#training">Training</a><a href="#season">Season</a><a href="#quiz">Quiz</a><a href="#files">Files</a><a href="#trophies">Trophies</a><a href="#lore">Lore</a>
+  </div>
+  <button id="snd" aria-pressed="false">Sound off</button>
+</div></nav>
+<div class="toast panel" id="toast" role="status" aria-live="polite"><span class="ic">★</span><div><b id="tt"></b><span id="td"></span></div></div>
+
+<style>
+.title{overflow:hidden;padding:30px 0 50px;background:repeating-conic-gradient(from 0deg at 50% 62%,#ff8a1a 0 4deg,#ffb02e 4deg 9deg);border-bottom:6px solid var(--ink)}
+.title::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#fff4b0 0,rgba(255,240,170,.85) 12%,transparent 46%),linear-gradient(transparent 70%,rgba(60,10,0,.55));pointer-events:none}
+.title .wrap{position:relative}
+.ep{display:inline-block;background:var(--ink);color:var(--gold);font-family:Bangers,sans-serif;font-size:22px;letter-spacing:.05em;padding:4px 14px;border-radius:4px;transform:rotate(-2deg)}
+.title h1{font-size:clamp(56px,12vw,132px);color:var(--gold);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--ink),0 0 40px rgba(255,255,255,.6);margin:10px 0 0;transform:rotate(-2deg);transform-origin:left}
+.title h1 span{display:block;margin-top:.12em;color:var(--red);font-size:.5em;-webkit-text-stroke:2.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.faceoff{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;margin-top:10px;max-width:900px;margin-inline:auto}
+.fo{position:relative;height:clamp(220px,42vw,380px)}
+.fo svg{position:absolute;inset:0;width:100%;height:100%}
+.fo .au{fill:var(--c);opacity:.55;animation:flick .5s ease-in-out infinite;transform-origin:50% 100%}
+.fo .au2{opacity:.35;animation-duration:.7s;transform:scale(1.12);transform-origin:50% 100%}
+.fo.l{--c:#ffd23a}.fo.r{--c:#6ef0a0}
+.fo.up .au{opacity:.95}.fo.up{--eye:#fff7a0;--eyew:#bfffe0;--lamp:#fff}
+.vs{font-family:Bangers,sans-serif;font-size:clamp(60px,12vw,120px);color:#fff;-webkit-text-stroke:4px var(--ink);text-shadow:6px 6px 0 var(--red);align-self:center;transform:rotate(-8deg);padding:0 6px}
+.tbox{max-width:720px;margin:-10px auto 0;padding:16px 20px;position:relative;z-index:2}
+.tbox .nar{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;color:var(--red);letter-spacing:.04em}
+.tbox p{margin:4px 0 14px;font-size:17px}
+.tgo{display:flex;flex-wrap:wrap;gap:12px}
+#msg{min-height:1.5em;margin-top:10px;font-weight:800;color:var(--red)}
+#copybox{display:none;width:100%;margin-top:8px;border:3px solid var(--ink);border-radius:6px;padding:8px;font:15px Barlow,sans-serif;min-height:110px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:720px;margin:22px auto 0;position:relative;z-index:2}
+@media(max-width:640px){.trow{grid-template-columns:minmax(0,1fr)}}
+.mini{padding:12px 14px}
+.mini b{font-family:Bangers,sans-serif;font-size:20px;letter-spacing:.04em;display:block}
+.cd{display:flex;gap:6px;margin-top:6px}
+.cd div{background:var(--ink);color:var(--gold);border-radius:6px;padding:2px 6px;text-align:center;min-width:44px}
+.cd strong{display:block;font-family:Bangers,sans-serif;font-size:24px;line-height:1.1}
+.cd small{font-size:11px;color:var(--mute)}
+.pmeter{height:18px;border:3px solid var(--ink);border-radius:9px;overflow:hidden;background:#ddd;margin:8px 0}
+.pmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .15s}
+.shake{animation:shk .3s}
+@keyframes shk{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
+</style>
+<header class="title" id="title">
+  <div class="wrap">
+    <span class="ep">A 49ers fan saga · 2026 season</span>
+    <h1>The Gold Rush Saga<span>Niners sweep the Seahawks!</span></h1>
+    <div class="faceoff" id="faceoff">
+      <div class="fo l" id="fol"><svg viewBox="0 0 240 280" aria-hidden="true"><use class="au au2" href="#auraS"/><use class="au" href="#auraS"/></svg><svg class="fig" viewBox="0 0 240 280" role="img" aria-label="The Gold Miner, a cel-shaded anime warrior in a red jacket and gold miner's helmet holding a pickaxe"><use href="#heroS"/></svg></div>
+      <div class="vs">VS</div>
+      <div class="fo r" id="for"><svg viewBox="0 0 240 280" aria-hidden="true"><use class="au au2" href="#auraS"/><use class="au" href="#auraS"/></svg><svg class="fig" viewBox="0 0 240 280" role="img" aria-label="The Storm Hawk, a winged hawk warrior in navy armor"><use href="#hawkS"/></svg></div>
+    </div>
+    <div class="tbox panel halftone">
+      <div class="nar">Previously...</div>
+      <p id="tline">Last January, Seattle crushed the 49ers 41–6 in the playoffs, then won the Super Bowl in the 49ers' own stadium. This season the Gold Miner came back stronger. Two rematches. Two wins. Now the 49ers are NFC West champions.</p>
+      <div class="tgo">
+        <button class="cbtn red" id="powerup">Power up!</button>
+        <a class="cbtn" href="#battle">Start the battle</a>
+        <button class="cbtn wht" id="copy">Copy brag text</button>
+      </div>
+      <div id="msg" aria-live="polite"></div>
+      <textarea id="copybox" readonly aria-label="Brag text to copy"></textarea>
+    </div>
+    <div class="trow">
+      <div class="panel mini"><b>Next episode</b><div id="next"></div></div>
+      <div class="panel mini"><b>Crowd power</b><div class="pmeter"><i id="nm"></i></div><button class="cbtn" id="loud" style="min-height:38px;width:100%">Scream for the Niners</button></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.eps{background:var(--paper);color:var(--ink);border-bottom:6px solid var(--ink)}
+.eps h2{color:var(--red)}
+.eps .lead{color:#5a4030}
+.etabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.etabs button{border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:0 16px;box-shadow:4px 4px 0 var(--ink);font-family:Bangers,sans-serif;font-size:20px;letter-spacing:.03em;font-weight:400}
+.etabs button[aria-selected=true]{background:var(--gold)}
+.page{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}}
+.bigp{position:relative;min-height:340px;overflow:hidden;border:5px solid var(--ink);background:var(--pc,#e0142f);box-shadow:8px 8px 0 var(--ink)}
+.bigp::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.22) 0 3deg,transparent 3deg 10deg);animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bigp .figp{position:absolute;bottom:-10px;width:46%;max-width:260px;height:auto;z-index:1}
+.bigp .figp.l{left:2%}.bigp .figp.r{right:2%}
+.bigp .sfx{position:absolute;z-index:2;top:12%;left:0;right:0;text-align:center;font-family:Bangers,sans-serif;font-size:clamp(48px,10vw,104px);color:var(--gold);-webkit-text-stroke:4px var(--ink);text-shadow:6px 6px 0 var(--ink);transform:rotate(-6deg)}
+.bigp .sfx.pop{animation:sfxpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sfxpop{from{transform:rotate(-6deg) scale(.2);opacity:0}}
+.bigp .cap{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;background:var(--paper);border:3px solid var(--ink);padding:10px 12px;font-weight:800;font-size:17px;line-height:1.35}
+.bigp .clock{position:absolute;z-index:3;top:12px;left:12px;background:var(--ink);color:var(--gold);font-family:Bangers,sans-serif;font-size:22px;padding:2px 10px;letter-spacing:.04em}
+.side{display:flex;flex-direction:column;gap:14px}
+.sb{padding:14px}
+.sb .tm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-family:Bangers,sans-serif;font-size:28px;letter-spacing:.03em}
+.sb .tm b{font-size:56px;line-height:1;font-weight:400}
+.sb .tm.sf b{color:var(--red)}.sb .tm.sea b{color:var(--navy)}
+.sb .tm b.pop{animation:sfxpop .4s}
+.qs{display:grid;grid-template-columns:3em repeat(4,minmax(0,1fr)) 3em;gap:3px;margin-top:8px;font-weight:800;text-align:center;font-size:15px}
+.qs span{background:#f0e2c8;border-radius:3px;padding:2px 0}.qs .h{background:none;color:#7a6050}.qs .t{background:none;text-align:left}
+.strip2{display:flex;gap:6px;flex-wrap:wrap}
+.strip2 button{width:34px;height:34px;min-height:34px;border:3px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:14px;padding:0}
+.strip2 button.sf{background:var(--red);color:#fff}.strip2 button.sea{background:var(--navy);color:#fff}
+.strip2 button.cur{outline:3px solid var(--gold);outline-offset:2px}
+.ectl{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="eps halftone" id="episodes">
+  <div class="wrap">
+    <h2>Episodes</h2>
+    <p class="lead">Both Seattle games, retold panel by panel. Every score is real, straight from the play-by-play.</p>
+    <div class="etabs" role="tablist"><button role="tab" id="e0" aria-selected="true">Ep. 1: Showdown in Seattle</button><button role="tab" id="e1" aria-selected="false">Ep. 2: The Comeback</button></div>
+    <div class="page">
+      <div class="bigp" id="bigp">
+        <svg class="figp l" id="pfig" viewBox="0 0 240 280" aria-hidden="true"><use href="#heroS"/></svg>
+        <div class="clock" id="pclock"></div>
+        <div class="sfx" id="psfx"></div>
+        <div class="cap" id="pcap"></div>
+      </div>
+      <div class="side">
+        <div class="panel sb">
+          <div class="tm sf"><span>49ers</span><b id="ssf">0</b></div>
+          <div class="tm sea"><span>Seahawks</span><b id="ssea">0</b></div>
+          <div class="qs" id="pqs"></div>
+        </div>
+        <div class="panel sb"><b style="font-family:Bangers,sans-serif;font-size:20px;letter-spacing:.03em">Panels</b><div class="strip2" id="pstrip" style="margin-top:8px"></div></div>
+        <div class="ectl">
+          <button class="cbtn wht" id="pprev">◀ Back</button>
+          <button class="cbtn" id="pnext">Next ▶</button>
+          <button class="cbtn red" id="pplay">Auto play</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bt{background:linear-gradient(#2a0a3a,#1a0b10)}
+.btop{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.arena{position:relative;overflow:hidden;border:5px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 #000;min-height:380px;background:linear-gradient(#ff7a3c 0%,#ffb24a 38%,#ffd88a 52%,#b4582a 52%,#8a3e1e 100%);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.arena .mesa{position:absolute;left:0;right:0;width:100%;top:20%;height:34%;pointer-events:none}
+.arena .rocks{position:absolute;left:0;right:0;bottom:0;height:48%;background:radial-gradient(ellipse at 20% 30%,rgba(0,0,0,.18) 0 8%,transparent 9%),radial-gradient(ellipse at 70% 60%,rgba(0,0,0,.16) 0 6%,transparent 7%),radial-gradient(ellipse at 45% 85%,rgba(0,0,0,.15) 0 10%,transparent 11%);pointer-events:none}
+.speed{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.75) 0 1.2deg,transparent 1.2deg 7deg);opacity:0;pointer-events:none;z-index:1;transition:opacity .1s}
+.arena.zoom .speed{opacity:.9;animation:spin 2s linear infinite}
+.arena.impact::after{content:"";position:absolute;inset:0;background:#fff;z-index:8;animation:imp .22s steps(2) forwards;pointer-events:none}
+@keyframes imp{0%{background:#fff}50%{background:#000}100%{opacity:0}}
+.arena.shake{animation:shk .35s}
+.huds{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px}
+.hud{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:8px 10px;box-shadow:4px 4px 0 var(--ink)}
+.hud.r{text-align:right}
+.hud .nm{font-family:Bangers,sans-serif;font-size:clamp(18px,3vw,24px);letter-spacing:.03em;line-height:1}
+.hud .st{font-size:13px;font-weight:800;color:#7a5040;text-transform:uppercase}
+.bar{height:16px;border:3px solid var(--ink);border-radius:4px;background:#3a1010;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(#7aff7a,#2abf3a);transition:width .45s}
+.bar i.low{background:linear-gradient(#ff6a5a,#d01a1a)}
+.hud.r .bar i{margin-left:auto}
+.ki{height:11px;border:2px solid var(--ink);border-radius:3px;background:#1a1a2a;overflow:hidden;margin-top:4px}
+.ki i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fe0ff,#fff);transition:width .35s}
+.hud.r .ki i{margin-left:auto;background:linear-gradient(270deg,#8fd14f,#fff)}
+.ki.full i{animation:kif .4s infinite}
+@keyframes kif{50%{filter:brightness(1.8)}}
+.nums{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:15px}
+.stage{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:end;padding:0 3%;margin-top:4px}
+.ft{position:relative;width:min(42%,250px);aspect-ratio:240/280}
+.ft svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ft .au{fill:var(--c);opacity:0;transform-origin:50% 100%;transition:opacity .3s}
+.ft.chg .au,.ft.pw .au{opacity:.7;animation:flick .35s ease-in-out infinite}
+.ft.pw .au2{opacity:.45;transform:scale(1.18)}
+.ft.pw{--eye:#fff7a0;--eyew:#c0ffe0;--lamp:#fff;--crest:#8fd14f;--pick:#ffe680}
+#ft0{--c:#ffd23a}#ft1{--c:#6ef0a0}
+.ft .fig{transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+#ft0.dash .fig{transform:translateX(60%) rotate(8deg)}
+#ft1.dash .fig{transform:translateX(-60%) rotate(-8deg)}
+.ft.hit .fig{animation:hitf .38s}
+@keyframes hitf{20%{filter:brightness(3) saturate(0)}40%{translate:-10px 0}70%{translate:8px 0}}
+.ft.guard .fig{filter:drop-shadow(0 0 10px #5fe0ff) drop-shadow(0 0 4px #fff)}
+.word{position:absolute;z-index:7;font-family:Bangers,sans-serif;font-size:clamp(36px,7vw,64px);color:var(--gold);-webkit-text-stroke:3px var(--ink);text-shadow:4px 4px 0 var(--ink);pointer-events:none;animation:wpop .9s forwards;white-space:nowrap}
+.word.red{color:#ff5a4a}.word.cy{color:var(--cyan)}.word.gr{color:#9aff7a}
+@keyframes wpop{0%{transform:scale(.2) rotate(var(--rot));opacity:0}15%{transform:scale(1.25) rotate(var(--rot));opacity:1}30%{transform:scale(1) rotate(var(--rot))}80%{opacity:1}100%{transform:scale(1) rotate(var(--rot)) translateY(-30px);opacity:0}}
+.banner{position:absolute;inset:0;z-index:9;display:none;place-items:center;align-content:center;text-align:center;gap:10px;background:rgba(18,10,12,.72);padding:20px}
+.banner b{font-family:Bangers,sans-serif;font-size:clamp(44px,9vw,90px);color:var(--gold);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--red);line-height:1}
+.banner span{font-weight:800;color:var(--paper)}
+.clash{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;justify-content:center;gap:16px;background:rgba(10,4,20,.55);padding:16px}
+.clash.on{display:flex}
+.beam{position:relative;height:56px;border:4px solid var(--ink);border-radius:30px;overflow:hidden;background:#000}
+.beam .g{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#fff 0,#ffe680 25%,#ffc93a 50%,#ffe680 75%,#fff 100%);box-shadow:0 0 30px #ffd23a}
+.beam .h{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(#fff 0,#c0ffb0 25%,#5fe07a 50%,#c0ffb0 75%,#fff 100%);box-shadow:0 0 30px #6ef0a0}
+.beam .x{position:absolute;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(#fff 0 30%,rgba(255,255,255,.6) 45%,transparent 70%);animation:flick .12s infinite}
+.clash .ttl{text-align:center;font-family:Bangers,sans-serif;font-size:clamp(34px,7vw,60px);color:#fff;-webkit-text-stroke:3px var(--ink);text-shadow:4px 4px 0 var(--red)}
+.clash .sub{text-align:center;font-weight:800}
+#mash{font-size:24px;min-height:64px;align-self:center;padding:0 40px}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:20px}
+.mv{border:3px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);text-align:left;padding:8px 12px;line-height:1.25;box-shadow:4px 4px 0 #000;font-weight:400}
+.mv b{display:block;font-family:Bangers,sans-serif;font-size:21px;letter-spacing:.03em}
+.mv small{font-size:14px;color:#6a5040}
+.mv.ult{background:linear-gradient(90deg,#ffc93a,#fff2a0);grid-column:1/-1;animation:kif .6s infinite}
+.mv.form{background:#ffe0a0}
+.mv:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.mv:disabled{opacity:.4;cursor:not-allowed;animation:none}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.ctl .rec{margin-left:auto;font-family:Bangers,sans-serif;font-size:24px;letter-spacing:.03em;color:var(--gold)}
+.nlog{margin-top:16px;padding:12px 14px;min-height:110px}
+.nlog p{margin:2px 0;color:#6a5040;font-weight:600}
+.nlog p:first-child{color:var(--ink);font-weight:800;font-size:17px}
+</style>
+<section class="bt" id="battle">
+  <div class="wrap">
+    <div class="btop">
+      <div><h2>The battle</h2><p class="lead" style="margin-bottom:0">Charge your energy, go Gold Rush Mode, and when the bar is full, fire the Golden Gate Blast. If the Hawk answers, it's a beam clash: mash to win it.</p></div>
+      <div class="seg" id="diff" aria-label="Difficulty"><button data-d="0" aria-pressed="false">Rookie</button><button data-d="1" aria-pressed="true">Pro</button><button data-d="2" aria-pressed="false">All-Pro</button></div>
+    </div>
+    <div class="arena" id="arena">
+      <svg class="mesa" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L0 60 L30 60 L38 40 L80 40 L88 70 L120 70 L128 30 L150 22 L176 22 L184 60 L230 60 L236 50 L270 50 L280 76 L310 76 L318 36 L360 36 L370 64 L400 64 L400 100 Z" fill="#c05a2a" stroke="#120a0c" stroke-width="2"/><path d="M128 30 L150 22 L150 100 L128 100 Z M318 36 L340 36 L340 100 L318 100 Z" fill="#9a4420"/></svg>
+      <div class="rocks"></div>
+      <div class="speed"></div>
+      <div class="huds">
+        <div class="hud"><div class="nm">Gold Miner</div><div class="st" id="st0">49ers</div><div class="bar"><i id="hp0"></i></div><div class="ki" id="kiw0"><i id="ki0"></i></div><div class="nums" id="n0"></div></div>
+        <div class="hud r"><div class="nm">Storm Hawk</div><div class="st" id="st1">Seahawks</div><div class="bar"><i id="hp1"></i></div><div class="ki" id="kiw1"><i id="ki1"></i></div><div class="nums" id="n1"></div></div>
+      </div>
+      <div class="stage">
+        <div class="ft" id="ft0"><svg viewBox="0 0 240 280" aria-hidden="true"><use class="au au2" href="#auraS"/><use class="au" href="#auraS"/></svg><svg class="fig" viewBox="0 0 240 280" role="img" aria-label="Gold Miner"><use href="#heroS"/></svg></div>
+        <div class="ft" id="ft1"><svg viewBox="0 0 240 280" aria-hidden="true"><use class="au au2" href="#auraS"/><use class="au" href="#auraS"/></svg><svg class="fig" viewBox="0 0 240 280" role="img" aria-label="Storm Hawk"><use href="#hawkS"/></svg></div>
+      </div>
+      <div class="clash" id="clash">
+        <div class="ttl" id="clttl">BEAM CLASH!</div>
+        <div class="beam"><div class="g" id="bg"></div><div class="h" id="bh"></div><div class="x" id="bx"></div></div>
+        <div class="sub" id="clsub">Mash the button (or tap the arena, or hit space)!</div>
+        <button class="cbtn red" id="mash">MASH!</button>
+      </div>
+      <div class="banner" id="banner"></div>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="ctl">
+      <button class="cbtn wht" id="auto">Auto battle</button>
+      <button class="cbtn wht" id="reset">New battle</button>
+      <span class="rec" id="wl"></span>
+    </div>
+    <div class="panel nlog" id="log" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.tr{background:linear-gradient(#0a2a4a,#081a30)}
+.kgame{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.kgame{grid-template-columns:minmax(0,1fr)}}
+.kfield{position:relative;overflow:hidden;border:5px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 #000;aspect-ratio:4/3;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;background:linear-gradient(#ff8a3c,#ffcf6a 40%,#2b9a3a 40%,#1f7a2a)}
+.kfield svg{position:absolute;inset:0;width:100%;height:100%}
+.kres{position:absolute;left:0;right:0;top:10%;text-align:center;font-family:Bangers,sans-serif;font-size:clamp(40px,8vw,72px);-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--ink);pointer-events:none;opacity:0}
+.kres.show{opacity:1;animation:sfxpop .4s cubic-bezier(.2,1.6,.4,1)}
+.kres.good{color:var(--gold)}.kres.miss{color:#ff5a4a}
+.kpanel{padding:18px;display:flex;flex-direction:column;gap:12px}
+.kstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.kstats div{background:var(--ink);color:var(--paper);border-radius:6px;padding:6px}
+.kstats b{display:block;font-family:Bangers,sans-serif;font-size:32px;color:var(--gold);font-weight:400;line-height:1.1}
+.kstats small{color:var(--mute)}
+.klab{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:4px}
+.aim,.pow{position:relative;height:26px;border:3px solid var(--ink);border-radius:6px;background:#2a2a2a;overflow:hidden}
+.aim .zone{position:absolute;top:0;bottom:0;background:rgba(111,224,122,.6);border-inline:2px solid #2abf3a}
+.aim .nd{position:absolute;top:-2px;bottom:-2px;width:5px;background:#fff;margin-left:-2px;box-shadow:0 0 6px #fff}
+.pow .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffc93a,#e0142f)}
+.pow .req{position:absolute;top:-2px;bottom:-2px;width:4px;background:#2abf3a}
+.khelp{margin:0;color:#5a4030;font-weight:600}
+</style>
+<section class="tr" id="training">
+  <div class="wrap">
+    <h2>Training arc</h2>
+    <p class="lead">Eddy Pineiro won Episode 1 with a 44-yard field goal with 2:00 to go. Train your leg: lock the aim, then the power. Every make adds 5 yards, wind starts at 35, and three misses ends the session.</p>
+    <div class="kgame">
+      <div class="kfield" id="kfield" role="button" tabindex="0" aria-label="Field goal training. Tap or press space to kick.">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <path d="M0 120 L0 92 L40 92 L48 70 L96 70 L104 96 L150 96 L160 60 L200 54 L214 90 L270 90 L280 66 L330 66 L338 100 L400 100 L400 120 Z" fill="#c05a2a" stroke="#120a0c" stroke-width="2"/>
+          <path d="M0 300 L170 120 L230 120 L400 300 Z" fill="#33a844" stroke="#120a0c" stroke-width="2"/>
+          <g stroke="#fff" stroke-opacity=".7" stroke-width="2.5"><line x1="105" y1="220" x2="295" y2="220"/><line x1="140" y1="172" x2="260" y2="172"/><line x1="160" y1="142" x2="240" y2="142"/></g>
+          <g stroke="#120a0c" stroke-width="10" stroke-linecap="round" fill="none"><line x1="200" y1="150" x2="200" y2="122"/><line x1="160" y1="122" x2="240" y2="122"/><line x1="160" y1="122" x2="160" y2="40"/><line x1="240" y1="122" x2="240" y2="40"/></g>
+          <g stroke="#ffc93a" stroke-width="5" stroke-linecap="round" fill="none"><line x1="200" y1="150" x2="200" y2="122"/><line x1="160" y1="122" x2="240" y2="122"/><line x1="160" y1="122" x2="160" y2="40"/><line x1="240" y1="122" x2="240" y2="40"/></g>
+          <g id="ball"><ellipse cx="0" cy="0" rx="13" ry="8.5" fill="#8a4518" stroke="#120a0c" stroke-width="2.5"/><line x1="-5" y1="0" x2="5" y2="0" stroke="#fff" stroke-width="2"/></g>
+        </svg>
+        <div class="kres" id="kres"></div>
+      </div>
+      <div class="panel kpanel">
+        <div class="kstats"><div><b id="kd">25</b><small>yards</small></div><div><b id="km">0</b><small>made</small></div><div><b id="kx">3</b><small>misses left</small></div></div>
+        <div><div class="klab"><span>Aim</span><span id="kwind"></span></div><div class="aim"><div class="zone" id="kzone"></div><div class="nd" id="knd"></div></div></div>
+        <div><div class="klab"><span>Power</span><span id="kreq"></span></div><div class="pow"><div class="fill" id="kpf"></div><div class="req" id="kpr"></div></div></div>
+        <button class="cbtn red" id="kbtn" style="font-size:18px">Start training</button>
+        <p class="khelp" id="khelp"></p>
+        <div style="font-weight:800">Longest make: <span id="kbest" style="color:var(--red)">none yet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ss{background:var(--paper);color:var(--ink);border-block:6px solid var(--ink)}
+.ss h2{color:var(--red)}.ss .lead{color:#5a4030}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.gc{border:3px solid var(--ink);border-radius:6px;background:#fff;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
+.gc .wl{font-family:Bangers,sans-serif;font-size:24px;letter-spacing:.03em;color:var(--red);line-height:1.1}
+.gc.L .wl{color:#7a7070}.gc.L{background:#eee}
+.gc.sea{background:var(--gold)}
+.gc.up{border-style:dashed;box-shadow:none;background:transparent}
+.gc.up .wl{color:#7a6050;font-size:18px}
+.gc b{display:block;font-size:15px}.gc small{color:#6a5040;font-size:13px}
+.stand{padding:16px}
+.stand h3{font-size:30px;color:var(--red);margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
+th{font-size:14px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{font-weight:800;color:var(--red)}
+.badge{font-size:12px;background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px}
+</style>
+<section class="ss halftone" id="season">
+  <div class="wrap">
+    <h2>Season arc</h2>
+    <p class="lead" id="slead"></p>
+    <div class="sgrid">
+      <div class="strip" id="strip"></div>
+      <div class="panel stand"><h3>NFC West</h3><table><thead><tr><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">Pct</th></tr></thead><tbody id="stand"></tbody></table><p style="font-size:14px;margin:10px 0 0;color:#6a5040">As of Dec 28, 2026. The 49ers are also No. 1 in the NFC playoff race.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.qz{background:linear-gradient(#3a0a14,#1a0b10)}
+.quiz{padding:clamp(16px,4vw,28px);max-width:820px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:#6a5040}
+.qbar{height:12px;border:3px solid var(--ink);border-radius:6px;margin:10px 0 16px;overflow:hidden;background:#eee}
+.qbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qq{font-family:Bangers,sans-serif;font-size:clamp(28px,5vw,40px);letter-spacing:.02em;line-height:1.05;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opts button{border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);text-align:left;padding:8px 14px;box-shadow:3px 3px 0 var(--ink)}
+.opts button.ok{background:#8fe08a}.opts button.no{background:#ff9a8a}
+.opts button:disabled{cursor:default}
+.why{margin-top:12px;font-weight:800;color:var(--red);min-height:1.5em}
+.qend{text-align:center}
+.qend b{display:block;font-family:Bangers,sans-serif;font-size:90px;color:var(--red);-webkit-text-stroke:3px var(--ink);line-height:1}
+.qnav{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="qz" id="quiz">
+  <div class="wrap">
+    <h2>Quiz arc</h2>
+    <p class="lead">Ten questions from a bank of 22, shuffled every time. The answers are all somewhere in this app.</p>
+    <div class="panel quiz" id="quizbox"></div>
+  </div>
+</section>
+
+<style>
+.files{background:var(--paper);color:var(--ink);border-block:6px solid var(--ink)}
+.files h2{color:var(--red)}.files .lead{color:#5a4030}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.fc{border:4px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);text-align:left;padding:0;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;font-weight:400;transition:transform .12s}
+.fc:hover{transform:translate(-2px,-2px)}
+.fc .hd{background:var(--red);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--ink)}
+.fc.sea .hd{background:var(--navy)}
+.fc .hd b{font-family:Bangers,sans-serif;font-size:24px;letter-spacing:.03em;font-weight:400;line-height:1}
+.fc .hd span{font-family:Bangers,sans-serif;font-size:34px;color:var(--gold);-webkit-text-stroke:1.5px var(--ink)}
+.fc .bd{padding:10px 14px 14px;line-height:1.45}
+.fc .rl{font-size:13px;font-weight:800;text-transform:uppercase;color:#7a5040}
+.fc .fx{display:none;margin-top:6px}
+.fc .hint{margin-top:6px;font-weight:800;color:var(--red)}
+.fc[aria-expanded=true] .fx{display:block;animation:sfxpop .3s}
+.fc[aria-expanded=true] .hint{display:none}
+</style>
+<section class="files halftone" id="files">
+  <div class="wrap">
+    <h2>Character files</h2>
+    <p class="lead">The real players behind the saga. Tap a file to open it.</p>
+    <div class="fgrid" id="fgrid"></div>
+    <div style="margin-top:18px"><button class="cbtn red" id="fall">Open all files</button></div>
+  </div>
+</section>
+
+<style>
+.tro{background:linear-gradient(#1a0b10,#2a0a3a)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.tp{display:flex;gap:12px;align-items:center;padding:12px 14px;opacity:.45;filter:grayscale(1)}
+.tp.got{opacity:1;filter:none;background:linear-gradient(135deg,#fff2a0,var(--paper))}
+.tp .ic{flex:none;width:46px;height:46px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--gold);font-family:Bangers,sans-serif;font-size:22px}
+.tp b{display:block;font-family:Bangers,sans-serif;font-size:20px;letter-spacing:.03em;font-weight:400;line-height:1.05}
+.tp small{color:#6a5040;font-size:14px;line-height:1.3;display:block}
+.thd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.tcount{font-family:Bangers,sans-serif;font-size:48px;color:var(--gold);-webkit-text-stroke:2px var(--ink)}
+</style>
+<section class="tro" id="trophies">
+  <div class="wrap">
+    <div class="thd"><div><h2>Trophy case</h2><p class="lead">Unlock them by playing. They're saved on this device.</p></div><div class="tcount" id="tcount"></div></div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+.lore{background:var(--paper);color:var(--ink);border-top:6px solid var(--ink)}
+.lore h2{color:var(--red)}.lore .lead{color:#5a4030}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.lc{padding:18px}
+.lc h3{font-size:32px;letter-spacing:.02em;margin-bottom:8px}
+.lc.sf h3{color:var(--red)}.lc.sea h3{color:var(--navy)}
+.lc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}
+.lc dt{font-weight:800;color:#7a5040}.lc dd{margin:0}
+.lc ul{margin:0;padding:0;list-style:none}
+.lc li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:2px dashed #c8b090}
+.lc li b{font-family:Bangers,sans-serif;font-size:22px;letter-spacing:.03em;font-weight:400;line-height:1.1}
+.hl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{background:var(--ink);color:var(--mute);padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:14px;border-top:4px solid var(--gold)}
+</style>
+<section class="lore halftone" id="lore">
+  <div class="wrap">
+    <h2>Lore</h2>
+    <p class="lead">The real history behind both clans, plus links to the actual game highlights.</p>
+    <div class="lgrid">
+      <div class="panel lc sf">
+        <h3>San Francisco 49ers</h3>
+        <dl><dt>Founded</dt><dd>1946 (AAFC), NFL since 1950</dd><dt>Home</dt><dd>Levi's Stadium, Santa Clara</dd><dt>Titles</dt><dd>5 Super Bowls: XVI, XIX, XXIII, XXIV, XXIX</dd><dt>Leaders</dt><dd>Coach Kyle Shanahan, QB Brock Purdy</dd><dt>2026</dt><dd class="recdd"></dd></dl>
+      </div>
+      <div class="panel lc sea">
+        <h3>Seattle Seahawks</h3>
+        <dl><dt>Founded</dt><dd>1976 expansion team</dd><dt>Home</dt><dd>Lumen Field, Seattle</dd><dt>Titles</dt><dd>2 Super Bowls: XLVIII and LX</dd><dt>Leaders</dt><dd>Coach Mike Macdonald, QB Sam Darnold</dd><dt>2025</dt><dd>14–3, then won Super Bowl LX 29–13</dd></dl>
+      </div>
+      <div class="panel lc">
+        <h3>Legendary moments</h3>
+        <ul>
+          <li><b>1982</b><span>"The Catch": Montana to Dwight Clark beats Dallas, and the 49ers win their first Super Bowl two weeks later.</span></li>
+          <li><b>1984</b><span>Seattle retires No. 12 for its fans, the 12th Man.</span></li>
+          <li><b>1995</b><span>Steve Young throws a Super Bowl–record six TD passes in Super Bowl XXIX.</span></li>
+          <li><b>2011</b><span>Marshawn Lynch's "Beast Quake" run sets off a seismic monitor.</span></li>
+          <li><b>Jan 2014</b><span>Seattle wins the NFC title game 23–17 on Richard Sherman's tipped pass.</span></li>
+          <li><b>Jan 2023</b><span>49ers win the Wild Card game 41–23.</span></li>
+          <li><b>Jan 2026</b><span>Seattle wins 41–6 in the playoffs, then Super Bowl LX at Levi's Stadium.</span></li>
+          <li><b>2026</b><span>The 49ers sweep Seattle and win the NFC West. Seattle still leads the all-time series 33–26.</span></li>
+        </ul>
+      </div>
+      <div class="panel lc">
+        <h3>Watch the real highlights</h3>
+        <p style="margin:0">Full highlight videos of both games, hosted on the team's site and YouTube.</p>
+        <div class="hl">
+          <a class="cbtn red" href="https://www.seahawks.com/news/2026-week-5-seahawks-vs-49ers-full-highlights">Episode 1 highlights</a>
+          <a class="cbtn red" href="https://www.seahawks.com/news/2026-week-12-seahawks-at-49ers-full-highlights">Episode 2 highlights</a>
+          <a class="cbtn wht" href="https://www.youtube.com/results?search_query=49ers+vs+Seahawks+2026+highlights">Search YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">An unofficial fan app with original characters, not affiliated with the NFL or either team. Scores and standings as of Dec 28, 2026. <button class="cbtn wht" id="wipe" style="min-height:34px;font-size:12px;margin-left:8px;box-shadow:2px 2px 0 #000">Reset my saved progress</button></div></footer>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sleep=ms=>new Promise(res=>setTimeout(res,ms));
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- sound ---------- */
+let AC=null,soundOn=store.get('grSound',false);
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.15,slide=0){if(!soundOn)return;const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d)}
+function noise(d=1,v=.25,f=900,q=.6){if(!soundOn)return;const c=ac();if(!c)return;const n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.value=v;s.connect(fl).connect(g).connect(c.destination);s.start()}
+const sfx={
+  punch:()=>{tone(160,.12,'square',.12,50);noise(.08,.2,1800,1)},
+  big:()=>{tone(80,.4,'sawtooth',.18,30);noise(.4,.3,400,.8)},
+  blast:()=>{tone(300,.5,'sawtooth',.1,1200);noise(.5,.2,2500,.5)},
+  whiff:()=>noise(.2,.15,3000,2),
+  charge:()=>{tone(120,.8,'sawtooth',.06,480);noise(.8,.12,600,.4)},
+  form:()=>{tone(200,1.2,'sawtooth',.08,900);setTimeout(()=>noise(.9,.3,700,.5),300)},
+  heal:()=>{tone(520,.12,'sine',.1);setTimeout(()=>tone(780,.15,'sine',.1),90)},
+  win:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.28,'triangle',.14),i*120));noise(1.6,.3)},
+  lose:()=>[392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,.3,'triangle',.12),i*160)),
+  tick:()=>tone(880,.05,'square',.04),
+  whistle:()=>{tone(2200,.12,'sine',.08);setTimeout(()=>tone(2200,.3,'sine',.08),150)},
+  crowd:(v=.25)=>noise(1.2,v),
+  mash:()=>tone(r(300,600),.05,'square',.05),
+  thump:()=>tone(110,.12,'square',.14,50)
+};
+function drawSnd(){$('snd').setAttribute('aria-pressed',soundOn);$('snd').textContent=soundOn?'Sound on':'Sound off'}
+$('snd').onclick=()=>{soundOn=!soundOn;store.set('grSound',soundOn);drawSnd();if(soundOn){ac();sfx.whistle()}};
+drawSnd();
+
+/* ---------- trophies ---------- */
+const TROPHIES=[
+  ['firstwin','W','First victory','Win a battle on any difficulty.'],
+  ['flawless','F','Untouchable','Win a battle with 60 or more HP left.'],
+  ['allpro','A','All-Pro slayer','Beat the Storm Hawk on All-Pro.'],
+  ['form','G','Gold Rush Mode','Power up into your golden form.'],
+  ['clash','!','Clash champion','Win a beam clash.'],
+  ['quiz7','Q','Study arc','Score 7 or more in the quiz.'],
+  ['quiz10','10','Perfect ten','Get all 10 quiz questions right.'],
+  ['fg44','44','Pineiro would be proud','Make a 44-yard field goal or longer.'],
+  ['fg55','55','Legendary leg','Make a 55-yard field goal or longer.'],
+  ['crowd','C','Crowd at full power','Max out the crowd power meter.'],
+  ['eps','E','Binge watcher','Watch both episodes to the end.'],
+  ['files','F','Scouting report','Open every character file.']
+];
+let got=store.get('grTrophies',{});
+function drawTro(){
+  $('tgrid').innerHTML=TROPHIES.map(([id,ic,n,d])=>`<div class="panel tp${got[id]?' got':''}"><span class="ic">${ic}</span><div><b>${n}</b><small>${got[id]?'Unlocked!':d}</small></div></div>`).join('');
+  $('tcount').textContent=`${TROPHIES.filter(t=>got[t[0]]).length}/${TROPHIES.length}`;
+}
+let toastT=0;
+function unlock(id){
+  if(got[id])return;const t=TROPHIES.find(x=>x[0]===id);if(!t)return;
+  got[id]=1;store.set('grTrophies',got);drawTro();
+  $('tt').textContent='Trophy: '+t[2];$('td').textContent=t[3];
+  $('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),3200);sfx.heal();
+}
+drawTro();
+
+/* ---------- confetti ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',size);size();
+function boom(){
+  if(RM)return;const cols=['#e0142f','#ffc93a','#ffffff','#5fe0ff'],D=devicePixelRatio;
+  for(let i=0;i<220;i++)parts.push({x:cv.width*(.3+Math.random()*.4),y:cv.height*.5,vx:(Math.random()-.5)*30*D,vy:(-Math.random()*26-6)*D,r:(5+Math.random()*8)*D,c:cols[i%4],a:Math.random()*6,life:0});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);const D=devicePixelRatio;
+  parts.forEach(p=>{p.vy+=.6*D;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.strokeStyle='#120a0c';cx.lineWidth=1.5*D;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.strokeRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+  parts=parts.filter(p=>p.y<cv.height+40&&p.life<260);
+  raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* ---------- season data ---------- */
+const SEASON=[['Sep 10','at','Rams',27,7,'Melbourne'],['Sep 20','vs','Dolphins',35,13],['Sep 27','vs','Cardinals',36,30],['Oct 4','vs','Broncos',24,14],['Oct 11','at','Seahawks',32,29,'',1],['Oct 19','vs','Commanders',23,17],['Oct 25','at','Falcons',20,29],['Nov 8','vs','Raiders',38,17],['Nov 15','at','Cowboys',46,40],['Nov 22','vs','Vikings',35,10,'Mexico City'],['Nov 29','vs','Seahawks',20,17,'',1],['Dec 6','at','Giants',33,23],['Dec 13','vs','Rams',27,12],['Dec 17','at','Chargers',31,21],['Dec 27','at','Chiefs',9,20],['Jan 3','vs','Eagles'],['Jan 10','at','Cardinals']];
+const played=SEASON.filter(g=>g[3]!=null),W=played.filter(g=>g[3]>g[4]).length,REC=`${W}–${played.length-W}`;
+document.querySelectorAll('.recdd').forEach(e=>e.textContent=`${REC}, NFC West champions, 2–0 vs Seattle`);
+$('slead').textContent=`${REC} with two games left. NFC West clinched, No. 1 in the NFC. The two Seattle episodes are in gold.`;
+$('strip').innerHTML=SEASON.map(([d,ha,o,a,b,loc,sea])=>a==null?`<div class="gc up"><span class="wl">Coming soon</span><b>${ha} ${o}</b><small>${d}</small></div>`:`<div class="gc ${a>b?'W':'L'}${sea?' sea':''}"><span class="wl">${a>b?'W':'L'} ${a}–${b}</span><b>${ha} ${o}</b><small>${d}${loc?' · '+loc:''}</small></div>`).join('');
+$('stand').innerHTML=[['49ers',13,2,1],['Seahawks',10,5],['Rams',8,7],['Cardinals',4,11]].map(([t,w,l,me])=>`<tr class="${me?'me':''}"><td>${t}${me?'<span class="badge">Clinched</span>':''}</td><td class="n">${w}</td><td class="n">${l}</td><td class="n">${(w/(w+l)).toFixed(3).replace(/^0/,'')}</td></tr>`).join('');
+
+/* ---------- title card ---------- */
+const sched=[{t:'2027-01-03T21:25:00Z',end:'2027-01-04T01:00:00Z',txt:'Eagles at 49ers · Sun Jan 3, 4:25 PM ET'},{t:'2027-01-10T18:00:00Z',end:'2027-01-10T22:00:00Z',txt:'49ers at Cardinals · Sun Jan 10 (time may change)'}];
+function tickNext(){
+  const now=Date.now(),g=sched.find(s=>now<Date.parse(s.end));
+  if(!g){$('next').innerHTML='<div>Regular season over. The playoff arc begins!</div>';return}
+  const ms=Date.parse(g.t)-now;
+  if(ms<=0){$('next').innerHTML=`<div><b style="color:var(--red)">On the air now</b>${g.txt}</div>`;return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $('next').innerHTML=`<div style="font-weight:800">${g.txt}</div><div class="cd">${[[d,'days'],[h,'hrs'],[m,'min'],[s,'sec']].map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join('')}</div>`;
+}
+tickNext();setInterval(tickNext,1000);
+const shouts=['The Gold Miner powers up!','Golden aura: maximum!','The Faithful feel it!','NFC West champions!','Payback for January!'];let si=0;
+$('powerup').onclick=()=>{
+  const l=$('fol');l.classList.add('up');$('faceoff').classList.remove('shake');void $('faceoff').offsetWidth;$('faceoff').classList.add('shake');
+  sfx.form();boom();$('msg').textContent=shouts[si++%shouts.length];setTimeout(()=>l.classList.remove('up'),2500);
+};
+const brag=()=>`The Gold Rush Saga: the 49ers swept the Seahawks!\nEp. 1: 49ers 32, Seahawks 29 in Seattle (Oct 11)\nEp. 2: 49ers 20, Seahawks 17, comeback from 17-3 (Nov 29)\nNiners are ${REC.replace('–','-')} and NFC West champs.`;
+async function copyText(t,msgEl,box){
+  try{await navigator.clipboard.writeText(t);msgEl.textContent='Copied! Paste it anywhere.';if(box)box.style.display='none'}
+  catch(e){if(box){box.value=t;box.style.display='block';box.focus();box.select()}msgEl.textContent=box?'Select the text below and copy it.':"Couldn't copy here."}
+}
+$('copy').onclick=()=>copyText(brag(),$('msg'),$('copybox'));
+let crowdP=0,decay=0;
+$('loud').onclick=()=>{
+  crowdP=Math.min(100,crowdP+9);$('nm').style.width=crowdP+'%';sfx.crowd(.1+crowdP/400);
+  if(crowdP>=100){boom();unlock('crowd');$('msg').textContent='The whole stadium is shaking!';$('for').classList.add('up');setTimeout(()=>$('for').classList.remove('up'),1500);crowdP=55}
+  if(!decay)decay=setInterval(()=>{crowdP=Math.max(0,crowdP-2);$('nm').style.width=crowdP+'%';if(!crowdP){clearInterval(decay);decay=0}},150);
+};
+
+/* ---------- episodes ---------- */
+const EPS=[
+  {sf:32,sea:29,q:[[7,14,0,11],[7,6,13,3]],
+   open:['Lumen Field, Seattle · Oct 11','Nine months after a 41–6 playoff beating, the 49ers march into the loudest stadium in football. 4–0. Hungry. Here we go.'],
+   close:['Final: 49ers 32, Seahawks 29','Seven turnovers. A defensive touchdown. A game-winning kick. The 49ers leave Seattle 5–0.'],
+   plays:[['Q1 11:15',0,'TOUCHDOWN!!','Brock Purdy finds Mike Evans for a 2-yard touchdown. First blood to the Gold Miner!',7,0],['Q1 5:46',1,'BOOM!','Emanuel Wilson punches in a 2-yard TD run. The Hawk strikes back.',7,7],['Q2 13:31',1,'THWOOMP!','Jason Myers drills a 49-yard field goal.',7,10],['Q2 8:22',0,'ZOOOM!','Christian McCaffrey bursts 11 yards for the touchdown!',14,10],['Q2 2:00',1,'THWOOMP!','Myers again, from 50 yards out.',14,13],['Q2 0:18',0,'STRIIIP!!','Rookie Gracen Halton forces a fumble and falls on it in the end zone. DEFENSIVE TOUCHDOWN!',21,13],['Q3 9:00',1,'THWOOMP!','A 43-yard Myers field goal.',21,16],['Q3 5:59',1,'KRAK!','Sam Darnold hits Jaxon Smith-Njigba for 16 yards. Seattle takes the lead!',21,23],['Q3 3:06',1,'THWOOMP!','Myers makes it four field goals. 26–21 Seattle.',21,26],['Q4 11:10',0,'COUNTER!!','Purdy to Brandin Cooks for the touchdown, then Purdy to Evans for two!',29,26],['Q4 6:59',1,'THWOOMP!','Myers ties it with his fifth field goal.',29,29],['Q4 2:00',0,'GAME WINNER!!','Eddy Pineiro, 44 yards... IT\'S GOOD!',32,29]]},
+  {sf:20,sea:17,q:[[3,0,7,10],[0,17,0,0]],
+   open:["Levi's Stadium, Santa Clara · Nov 29","The rematch. Mac Jones under center for the 49ers. Seattle smells blood."],
+   close:['Final: 49ers 20, Seahawks 17','17 unanswered points and 9 sacks. The sweep is complete!'],
+   plays:[['Q1 10:44',0,'THWOOMP!','Eddy Pineiro opens the scoring from 38 yards.',3,0],['Q2 13:16',1,'KRAK!','Sam Darnold finds Cooper Kupp for a 7-yard touchdown.',3,7],['Q2 4:29',1,'FWOOSH!!','Darnold launches it deep to Jaxon Smith-Njigba. 56-yard touchdown.',3,14],['Q2 0:02',1,'THWOOMP!','Myers adds a 43-yarder at the buzzer. 17–3 at the half. Things look grim...',3,17],['Q3 0:58',0,'TOUCHDOWN!!','Mac Jones to George Kittle, 18 yards! The comeback begins!',10,17],['Q4 12:06',0,'TIED!!','Jones to Christian McCaffrey, 9 yards. All square!',17,17],['Q4 3:08',0,'SWEEP!!!','Pineiro from 22. The 49ers take the lead for good!',20,17]]}
+];
+const E={ep:0,k:-1,run:0},watched=store.get('grWatched',[0,0]);
+function epDraw(anim){
+  const g=EPS[E.ep],n=g.plays.length;
+  [0,1].forEach(i=>$('e'+i).setAttribute('aria-selected',i===E.ep));
+  let sfxT,cap,clock,team,sf,sea;
+  if(E.k<0){sfxT='EPISODE '+(E.ep+1);cap=g.open[1];clock=g.open[0];team=E.ep===0?1:0;sf=0;sea=0}
+  else if(E.k>=n){sfxT='VICTORY!';cap=g.close[1];clock=g.close[0];team=0;sf=g.sf;sea=g.sea}
+  else{const p=g.plays[E.k];sfxT=p[2];cap=p[3];clock=p[0];team=p[1];sf=p[4];sea=p[5]}
+  $('bigp').style.setProperty('--pc',team?'#0d2a4a':'#e0142f');
+  const fig=$('pfig');fig.innerHTML=`<use href="${team?'#hawkS':'#heroS'}"/>`;fig.setAttribute('class','figp '+(team?'r':'l'));
+  $('pclock').textContent=clock;$('pcap').textContent=cap;
+  const s=$('psfx');s.textContent=sfxT;s.classList.remove('pop');void s.offsetWidth;if(anim)s.classList.add('pop');
+  for(const[id,v]of[['ssf',sf],['ssea',sea]]){const e=$(id);if(anim&&e.textContent!==String(v)){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}e.textContent=v}
+  $('pqs').innerHTML=E.k>=n?`<span class="h"></span><span class="h">Q1</span><span class="h">Q2</span><span class="h">Q3</span><span class="h">Q4</span><span class="h">T</span><span class="t">SF</span>${g.q[0].map(x=>`<span>${x}</span>`).join('')}<span>${g.sf}</span><span class="t">SEA</span>${g.q[1].map(x=>`<span>${x}</span>`).join('')}<span>${g.sea}</span>`:'';
+  $('pstrip').innerHTML=[-1,...g.plays.map((_,i)=>i),n].map(i=>`<button data-k="${i}" class="${i>=0&&i<n?(g.plays[i][1]?'sea':'sf'):''}${i===E.k?' cur':''}" aria-label="${i<0?'Opening':i>=n?'Final':'Panel '+(i+1)}">${i<0?'▶':i>=n?'F':i+1}</button>`).join('');
+  $('pprev').disabled=E.k<0;$('pnext').disabled=E.k>=n;
+  $('pplay').textContent=E.run?'Pause':'Auto play';
+  if(anim){if(E.k>=0&&E.k<n){team?sfx.punch():(sfx.big(),sfx.crowd(.2))}if(E.k>=n){sfx.win();boom();watched[E.ep]=1;store.set('grWatched',watched);if(watched[0]&&watched[1])unlock('eps')}}
+}
+function epGo(k){const n=EPS[E.ep].plays.length;E.k=Math.max(-1,Math.min(n,k));epDraw(true)}
+$('e0').onclick=()=>{E.run=0;E.ep=0;E.k=-1;epDraw(true)};$('e1').onclick=()=>{E.run=0;E.ep=1;E.k=-1;epDraw(true)};
+$('pprev').onclick=()=>{E.run=0;epGo(E.k-1)};$('pnext').onclick=()=>{E.run=0;epGo(E.k+1)};
+$('pstrip').onclick=e=>{const b=e.target.closest('button');if(b){E.run=0;epGo(+b.dataset.k)}};
+$('pplay').onclick=async()=>{
+  if(E.run){E.run=0;epDraw();return}
+  const id=E.run=Date.now();if(E.k>=EPS[E.ep].plays.length)E.k=-2;
+  while(E.run===id&&E.k<EPS[E.ep].plays.length){epGo(E.k+1);await sleep(RM?900:2400)}
+  if(E.run===id){E.run=0;epDraw()}
+};
+epDraw(false);
+
+/* ---------- character files ---------- */
+const FILES=[
+  ['Brock Purdy','49ers · Quarterback','13',0,'The last pick of the 2022 draft, No. 262. They called him "Mr. Irrelevant." In Episode 1 he threw two touchdowns and a 2-point conversion.'],
+  ['Christian McCaffrey','49ers · Running back','23',0,'His dad Ed won a Super Bowl as a 49ers receiver in the 1994 season, and his grandfather won Olympic silver in the 100 meters. He scored in both episodes.'],
+  ['George Kittle','49ers · Tight end','85',0,'A fifth-round pick in 2017 who became one of the best at his position, and a huge pro wrestling fan. Started the Episode 2 comeback with an 18-yard TD.'],
+  ['Nick Bosa','49ers · Defensive end','97',0,'His brother Joey and dad John were also first-round NFL picks. Had 2 of the 9 sacks in Episode 2.'],
+  ['Mike Evans','49ers · Wide receiver','',0,'Mostly a basketball player in high school, with just one season of high school football. Caught a TD and the go-ahead 2-pointer in Episode 1.'],
+  ['Mac Jones','49ers · Quarterback','10',0,"Won a national title at Alabama in 2020, completing an NCAA-record 77.4% of his passes at the time. Led Episode 2's comeback."],
+  ['Sam Darnold','Seahawks · Quarterback','14',1,"Spent 2023 in San Francisco as Brock Purdy's backup, then won Super Bowl LX with Seattle."],
+  ['Jaxon Smith-Njigba','Seahawks · Wide receiver','',1,'Holds the Rose Bowl record with 347 receiving yards for Ohio State. Scored in both episodes, including a 56-yarder.'],
+  ['Cooper Kupp','Seahawks · Wide receiver','10',1,'Played college ball at Eastern Washington, known for its red field, and was Super Bowl LVI MVP with the Rams.'],
+  ['Mike Macdonald','Seahawks · Head coach','',1,'Hired at 36 in 2024 as the youngest head coach in the NFL. Two seasons later, he won the Super Bowl.']
+];
+$('fgrid').innerHTML=FILES.map(([n,t,num,s,f])=>`<button class="fc${s?' sea':''}" aria-expanded="false"><div class="hd"><b>${n}</b><span>${num}</span></div><div class="bd"><div class="rl">${t}</div><div class="fx">${f}</div><div class="hint">Open file ▶</div></div></button>`).join('');
+const seen=new Set(store.get('grSeen',[]));
+function markSeen(){document.querySelectorAll('.fc').forEach((c,i)=>{if(c.getAttribute('aria-expanded')==='true')seen.add(i)});store.set('grSeen',[...seen]);if(seen.size>=FILES.length)unlock('files')}
+$('fgrid').onclick=e=>{const c=e.target.closest('.fc');if(!c)return;c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true');sfx.tick();markSeen()};
+$('fall').onclick=()=>{const cs=[...document.querySelectorAll('.fc')],open=cs.some(c=>c.getAttribute('aria-expanded')!=='true');cs.forEach(c=>c.setAttribute('aria-expanded',open));$('fall').textContent=open?'Close all files':'Open all files';markSeen()};
+
+/* ---------- quiz ---------- */
+const BANK=[
+  ["What was the final score of Episode 1 in Seattle?",['32–29','20–17','27–24','41–6'],'Oct 11 at Lumen Field.'],
+  ['How big was the halftime hole in Episode 2?',['17–3','7–0','10–3','21–7'],'Then 17 straight points.'],
+  ['Which pick was Brock Purdy in the 2022 draft?',['No. 262, the very last','No. 1','No. 100','No. 199'],'Mr. Irrelevant himself.'],
+  ['How many Super Bowls have the 49ers won?',['5','3','4','6'],'XVI, XIX, XXIII, XXIV and XXIX.'],
+  ['Who caught "The Catch" from Joe Montana in 1982?',['Dwight Clark','Jerry Rice','Roger Craig','John Taylor'],'In the back of the end zone against Dallas.'],
+  ['What number did the Seahawks retire for their fans?',['12','1','76','80'],'The 12th Man, in 1984.'],
+  ["Which Seahawks QB was once Brock Purdy's backup?",['Sam Darnold','Geno Smith','Russell Wilson','Drew Lock'],'Darnold, in 2023.'],
+  ['How many sacks did the 49ers have in Episode 2?',['9','4','6','11'],'The most since 1989.'],
+  ['Who kicked the game-winner in Episode 1?',['Eddy Pineiro','Jason Myers','Robbie Gould','Jake Moody'],'44 yards with 2:00 left.'],
+  ['Which 49ers rookie scored a defensive TD in Episode 1?',['Gracen Halton','Fred Warner','Nick Bosa','Renardo Green'],'Forced the fumble and recovered it in the end zone.'],
+  ['Who caught the go-ahead 2-point conversion in Episode 1?',['Mike Evans','George Kittle','Deebo Samuel','Brandin Cooks'],'Right after the Cooks touchdown.'],
+  ['Who threw both 49ers TDs in Episode 2?',['Mac Jones','Brock Purdy','Sam Darnold','Joe Montana'],'To Kittle and McCaffrey.'],
+  ['How many field goals did Jason Myers make in Episode 1?',['5','2','3','4'],'Five for five.'],
+  ['Where did the 49ers open the 2026 season?',['Melbourne, Australia','London','Mexico City','Munich'],'They beat the Rams 27–7.'],
+  ['Who won Super Bowl LX?',['Seattle Seahawks','San Francisco 49ers','New England Patriots','Kansas City Chiefs'],'Seattle beat New England 29–13.'],
+  ['Where was Super Bowl LX played?',["Levi's Stadium",'Lumen Field','SoFi Stadium','Caesars Superdome'],"In the 49ers' own building."],
+  ['What year did the Seahawks join the NFL?',['1976','1960','1970','1984'],'Alongside the Buccaneers.'],
+  ["Who was the NFL's youngest head coach when Seattle hired him in 2024?",['Mike Macdonald','Kyle Shanahan','Sean McVay','Pete Carroll'],'He was 36.'],
+  ['How many TD passes did Steve Young throw in Super Bowl XXIX?',['6','4','5','7'],'Still the Super Bowl record.'],
+  ['What did the 2011 "Beast Quake" run set off?',['A seismic monitor','A fire alarm','The stadium lights','A car alarm'],'The crowd shook the ground.'],
+  ['Which 49ers receiver played only one season of high school football?',['Mike Evans','Jerry Rice','Deebo Samuel','Brandin Cooks'],'Basketball came first.'],
+  ["What is the 49ers' record with two games left?",[REC,'12–3','14–1','11–4'],'NFC West clinched.']
+];
+const QN=10;
+const newQuiz=()=>({set:shuffle(BANK.map((_,i)=>i)).slice(0,QN),ord:null,i:0,score:0,picked:-1,streak:0,best:store.get('grQuizBest',0)});
+let Q=newQuiz();
+function drawQuiz(){
+  const box=$('quizbox');
+  if(Q.i>=QN){
+    const m=Q.score===QN?'PERFECT! Legendary Faithful!':Q.score>=8?'Strong! Almost legendary.':Q.score>=5?'Not bad. Time for a training arc.':'The Hawk is laughing. Try again!';
+    box.innerHTML=`<div class="qend"><div class="qtop" style="justify-content:center">Final score</div><b>${Q.score}/${QN}</b><p style="font-weight:800">${m}</p><p>Your best: ${Q.best}/${QN}</p><div class="qnav" style="justify-content:center"><button class="cbtn red" id="qagain">Play again</button><button class="cbtn wht" id="qshare">Copy my score</button></div><div id="qmsg" style="margin-top:8px;font-weight:800"></div></div>`;return;
+  }
+  if(!Q.ord||Q.ord.q!==Q.i)Q.ord={q:Q.i,o:shuffle([0,1,2,3])};
+  const [q,o,why]=BANK[Q.set[Q.i]],done=Q.picked>=0;
+  box.innerHTML=`<div class="qtop"><span>Question ${Q.i+1} of ${QN}</span><span>Score: ${Q.score}${Q.streak>=3?` · ${Q.streak} streak!`:''}</span></div><div class="qbar"><i style="width:${Q.i/QN*100}%"></i></div><div class="qq"></div><div class="opts">${Q.ord.o.map(k=>`<button data-k="${k}" ${done?'disabled':''} class="${done&&k===0?'ok':done&&k===Q.picked?'no':''}"></button>`).join('')}</div><div class="why"></div>${done?`<div class="qnav"><button class="cbtn" id="qnext">${Q.i===QN-1?'See results':'Next question'}</button></div>`:''}`;
+  box.querySelector('.qq').textContent=q;
+  box.querySelectorAll('.opts button').forEach(b=>b.textContent=o[+b.dataset.k]);
+  box.querySelector('.why').textContent=done?(Q.picked===0?'Correct! ':'Nope! It was '+o[0]+'. ')+why:'';
+}
+$('quizbox').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k!=null&&Q.picked<0){Q.picked=+b.dataset.k;if(Q.picked===0){Q.score++;Q.streak++;sfx.heal()}else{Q.streak=0;sfx.whiff()}drawQuiz();return}
+  if(b.id==='qnext'){Q.i++;Q.picked=-1;if(Q.i>=QN){if(Q.score>Q.best){Q.best=Q.score;store.set('grQuizBest',Q.best)}if(Q.score>=7){unlock('quiz7');boom();sfx.win()}if(Q.score===QN)unlock('quiz10')}drawQuiz();return}
+  if(b.id==='qagain'){Q=newQuiz();drawQuiz();return}
+  if(b.id==='qshare')copyText(`I scored ${Q.score}/${QN} on the Gold Rush Saga quiz. Can you beat it?`,$('qmsg'));
+};
+drawQuiz();
+
+/* ---------- battle ---------- */
+const NAMES=['Gold Miner','Storm Hawk'],DIFF=[['Rookie',.75,.75],['Pro',1,1],['All-Pro',1.2,1.3]];
+const fresh=()=>({hp:[100,100],ki:[20,20],form:[0,0],used:[0,0],def:[0,0],open:[0,0],stun:[0,0],over:false,busy:false,log:['The two warriors face off. Choose your move!']});
+const B=Object.assign(fresh(),{wins:0,losses:0,diff:1});
+{const s=store.get('grBattle',{});B.wins=s.w|0;B.losses=s.l|0;B.diff=s.d==null?1:s.d}
+const saveB=()=>store.set('grBattle',{w:B.wins,l:B.losses,d:B.diff});
+let autoId=0;
+const PM=[
+  {k:'combo',n:'Rush combo',d:'9–15 dmg · +14 energy'},
+  {k:'blast',n:'Energy blast',d:'18–26 dmg · costs 25 energy'},
+  {k:'charge',n:'Charge up',d:'+40 energy · lowers your guard'},
+  {k:'guard',n:'Guard',d:'Halve next hit · +12 energy'}
+];
+function render(){
+  for(const i of[0,1]){
+    $('hp'+i).style.width=B.hp[i]+'%';$('hp'+i).classList.toggle('low',B.hp[i]<30);
+    $('ki'+i).style.width=B.ki[i]+'%';$('kiw'+i).classList.toggle('full',B.ki[i]>=100);
+    $('n'+i).textContent=`${B.hp[i]} HP · ${B.ki[i]} energy`;
+    $('st'+i).textContent=(i?'Seahawks · '+DIFF[B.diff][0]:'49ers')+(B.form[i]?(i?' · STORM MODE':' · GOLD RUSH MODE'):'');
+    const f=$('ft'+i);f.classList.toggle('pw',B.form[i]>0);f.classList.toggle('guard',!!B.def[i]);
+  }
+  const dis=B.busy||B.over||autoId?'disabled':'';
+  let h='';
+  if(B.ki[0]>=100)h+=`<button class="mv ult" data-k="ult" ${dis}><b>Golden Gate Blast</b><small>Full energy: 34–44 dmg. The Hawk may answer with a beam clash!</small></button>`;
+  if(!B.form[0]&&!B.used[0])h+=`<button class="mv form" data-k="form" ${B.ki[0]<50?'disabled':dis}><b>Gold Rush Mode</b><small>${B.ki[0]<50?'Needs 50 energy':'Costs 50: +35% damage for 3 turns'}</small></button>`;
+  h+=PM.map(m=>`<button class="mv" data-k="${m.k}" ${m.k==='blast'&&B.ki[0]<25?'disabled':dis}><b>${m.n}</b><small>${m.d}</small></button>`).join('');
+  $('moves').innerHTML=h;
+  $('log').innerHTML=B.log.slice(0,5).map(t=>`<p>${t}</p>`).join('');
+  $('wl').textContent=`Record ${B.wins}–${B.losses}`;
+  $('auto').textContent=autoId?'Stop auto':'Auto battle';$('auto').disabled=B.over;
+  document.querySelectorAll('#diff button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===B.diff));
+}
+function say(t){B.log.unshift(t);B.log.length=Math.min(B.log.length,8);render()}
+function word(txt,side,cls){
+  const a=$('arena'),f=$('ft'+side).getBoundingClientRect(),ar=a.getBoundingClientRect();
+  const w=document.createElement('div');w.className='word '+(cls||'');w.textContent=txt;w.style.setProperty('--rot',r(-14,14)+'deg');
+  w.style.left=Math.max(4,Math.min(ar.width-200,f.left-ar.left+f.width*.15+r(-20,20)))+'px';w.style.top=(f.top-ar.top+f.height*.15+r(-10,20))+'px';
+  a.appendChild(w);setTimeout(()=>w.remove(),900);
+}
+function fx(cls,ms){const a=$('arena');a.classList.remove(cls);void a.offsetWidth;a.classList.add(cls);if(ms)setTimeout(()=>a.classList.remove(cls),ms)}
+$('arena').addEventListener('animationend',e=>{if(e.target===$('arena'))$('arena').classList.remove('shake','impact')});
+document.querySelectorAll('.ft').forEach(f=>f.querySelector('.fig').addEventListener('animationend',()=>f.classList.remove('hit')));
+async function dash(side){if(RM)return;const f=$('ft'+side);fx('zoom');f.classList.add('dash');await sleep(230);f.classList.remove('dash');$('arena').classList.remove('zoom')}
+function hit(o,dmg,big){
+  const t=$('ft'+o);t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit');
+  if(big){fx('impact');fx('shake');sfx.big()}else sfx.punch();
+}
+function dealt(side,base){
+  const o=1-side;let d=base;
+  if(B.form[side])d=Math.round(d*1.35);
+  if(side===1)d=Math.round(d*DIFF[B.diff][1]);
+  if(B.open[o]){d=Math.round(d*1.25);B.open[o]=0}
+  let note='';if(B.def[o]){d=Math.ceil(d/2);B.def[o]=0;note=' (guarded!)'}
+  B.hp[o]=Math.max(0,B.hp[o]-d);return[d,note];
+}
+async function act(side,k){
+  const o=1-side,me=NAMES[side],them=NAMES[o];
+  if(B.stun[side]){B.stun[side]=0;say(`${me} is still reeling and can't move!`);return}
+  if(k==='charge'){B.ki[side]=Math.min(100,B.ki[side]+40);B.open[side]=1;const f=$('ft'+side);f.classList.add('chg');sfx.charge();word(side?'KRRRAAAA!':'HAAAAAA!',side,side?'gr':'cy');await sleep(700);f.classList.remove('chg');say(`${me} charges up! Energy surges to ${B.ki[side]}. Guard is down...`);return}
+  if(k==='guard'){B.def[side]=1;B.ki[side]=Math.min(100,B.ki[side]+12);sfx.heal();word('GUARD!',side,'cy');say(`${me} braces for impact.`);return}
+  if(k==='form'){B.ki[side]-=50;B.form[side]=3;B.used[side]=1;fx('impact');fx('shake');sfx.form();word(side?'STORM MODE!!':'GOLD RUSH MODE!!',side,side?'gr':'');if(!side)unlock('form');await sleep(600);say(side?'The Storm Hawk erupts in a green storm! STORM MODE!':'The Gold Miner\'s aura blazes gold! GOLD RUSH MODE!');return}
+  const M={combo:[9,15,.92,['BAM!','POW!','WHAM!','DOKA!']],blast:[18,26,.85,['ZZRAK!','FWOOM!','KABLAM!']],tcombo:[9,15,.92,['SLASH!','SHRAK!','KRIK!']],gale:[18,26,.85,['WHOOOSH!','FWAAP!']]}[k];
+  if(k==='blast'||k==='gale')B.ki[side]-=25;
+  await dash(side);
+  if(Math.random()>M[2]){sfx.whiff();word('MISS!',o,'cy');say(`${me} attacks, but ${them} dodges!`);return}
+  const[d,note]=dealt(side,r(M[0],M[1]));
+  hit(o,d,d>=20);word(pick(M[3]),o,side?'gr':'red');
+  if(k==='combo'||k==='tcombo')B.ki[side]=Math.min(100,B.ki[side]+14);
+  B.ki[o]=Math.min(100,B.ki[o]+5);
+  say(`${me}${k==='combo'?' unleashes a rush combo':k==='blast'?' fires an energy blast':k==='tcombo'?' strikes with a talon combo':' hurls a gale shot'}: ${d} damage${note}!`);
+}
+async function ultimate(side){
+  const o=1-side;B.ki[side]=0;
+  const answer=B.ki[o]>=40;
+  sfx.blast();fx('impact');
+  if(!answer){
+    word(side?'TWELFTH WIND CANNON!!':'GOLDEN GATE BLAST!!',side);await dash(side);
+    const[d,note]=dealt(side,r(34,44));hit(o,d,true);word('KA-BOOOM!!',o,'red');
+    say(`${NAMES[side]} fires the ${side?'Twelfth Wind Cannon':'Golden Gate Blast'}! ${d} damage${note}!`);return;
+  }
+  B.ki[o]=Math.max(0,B.ki[o]-40);
+  say(`${NAMES[o]} fires back! BEAM CLASH!`);
+  const p0win=await clash(side===0);
+  const winner=p0win?0:1,loser=1-winner;
+  const[d]=dealt(winner,r(30,40));hit(loser,d,true);word('KA-BOOOM!!',loser,'red');
+  if(winner===0)unlock('clash');
+  say(winner===0?`The Gold Miner wins the clash! The beam crashes through for ${d} damage!`:`The Storm Hawk overpowers the beam! ${d} damage to the Gold Miner!`);
+}
+function clash(playerStarted){
+  return new Promise(res=>{
+    const cl=$('clash');cl.classList.add('on');$('clttl').textContent='BEAM CLASH!';
+    let p=50,t0=performance.now(),last=t0,done=false;const DUR=5000,rate=.016*DIFF[B.diff][2];
+    const draw=()=>{$('bg').style.width=p+'%';$('bh').style.width=(100-p)+'%';$('bx').style.left=p+'%'};
+    const push=()=>{if(done)return;p=Math.min(100,p+(autoId?2.4:3));sfx.mash();draw()};
+    const key=e=>{if(document.activeElement===$('mash'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();push()}};
+    $('mash').onclick=push;$('arena').onpointerdown=e=>{if(e.target.id!=='mash')push()};addEventListener('keydown',key);
+    $('mash').focus({preventScroll:true});
+    const step=t=>{
+      const dt=t-last;last=t;p=Math.max(0,p-rate*dt);
+      if(autoId&&Math.random()<.14)push();
+      const left=Math.max(0,DUR-(t-t0));$('clsub').textContent=`MASH! ${(left/1000).toFixed(1)}s`;draw();
+      if(p>=92||p<=8||left<=0){done=true;removeEventListener('keydown',key);$('arena').onpointerdown=null;
+        $('clttl').textContent=p>50?'GOLD WINS!':'STORM WINS!';setTimeout(()=>{cl.classList.remove('on');res(p>50)},700);return}
+      requestAnimationFrame(step);
+    };
+    draw();requestAnimationFrame(step);
+  });
+}
+function hawkPick(){
+  const smart=B.diff===2,hp=B.hp[1],ki=B.ki[1];
+  if(ki>=100)return'ult';
+  if(!B.form[1]&&!B.used[1]&&ki>=50&&hp<60)return'form';
+  if(smart&&B.ki[0]>=100&&ki<40)return'charge';
+  if(hp<30&&!B.def[1]&&Math.random()<(smart?.5:.3))return'guard';
+  if(ki>=25&&Math.random()<.45)return'gale';
+  const x=Math.random();return x<.55?'tcombo':x<.8?'charge':'guard';
+}
+function showBanner(){
+  const bn=$('banner');bn.style.display=B.over?'grid':'none';
+  if(B.over)bn.innerHTML=B.hp[1]<=0?`<b>49ERS WIN!!</b><span>Gold Miner wins with ${B.hp[0]} HP left on ${DIFF[B.diff][0]}</span>`:`<b>TO BE CONTINUED...</b><span>The Storm Hawk wins this round. Hit New battle for the rematch.</span>`;
+}
+function end(){
+  if(B.hp[0]>0&&B.hp[1]>0)return false;
+  B.over=true;autoId=0;const win=B.hp[1]<=0;win?B.wins++:B.losses++;saveB();showBanner();
+  say(win?'The Storm Hawk falls! The Gold Miner is victorious!':'The Gold Miner is down... TO BE CONTINUED!');
+  if(win){boom();sfx.win();unlock('firstwin');if(B.hp[0]>=60)unlock('flawless');if(B.diff===2)unlock('allpro')}else sfx.lose();
+  return true;
+}
+function tickForms(){for(const i of[0,1])if(B.form[i]){B.form[i]--;if(!B.form[i])say(`${NAMES[i]}'s power fades back to normal.`)}}
+async function turn(k){
+  if(B.busy||B.over)return;B.busy=true;render();
+  if(k==='ult')await ultimate(0);else await act(0,k);
+  await sleep(450);
+  if(!end()){await sleep(350);const hk=hawkPick();if(hk==='ult')await ultimate(1);else await act(1,hk);await sleep(250);end()}
+  if(!B.over)tickForms();
+  B.busy=false;render();
+}
+$('moves').onclick=e=>{const b=e.target.closest('button');if(b&&!autoId&&!b.disabled)turn(b.dataset.k)};
+$('auto').onclick=async()=>{
+  if(autoId){autoId=0;render();return}
+  const id=autoId=Date.now();render();
+  while(!B.over&&autoId===id){
+    if(B.busy){await sleep(100);continue}
+    const k=B.ki[0]>=100?'ult':!B.form[0]&&!B.used[0]&&B.ki[0]>=50?'form':B.ki[0]>=25&&Math.random()<.4?'blast':Math.random()<.25?'charge':Math.random()<.15?'guard':'combo';
+    await turn(k);await sleep(300);
+  }
+  if(autoId===id)autoId=0;render();
+};
+function resetB(){autoId=0;$('clash').classList.remove('on');Object.assign(B,fresh(),{log:[`A new battle on ${DIFF[B.diff][0]}! The warriors face off.`]});showBanner();render();sfx.whistle()}
+$('reset').onclick=resetB;
+$('diff').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.d===B.diff)return;B.diff=+b.dataset.d;saveB();resetB()};
+
+/* ---------- training (field goals) ---------- */
+const K={dist:25,made:0,miss:0,phase:'idle',aim:50,pow:0,lockA:0,wind:0,best:store.get('grFG',0),bestRun:0,t0:0};
+const kSet=()=>({w:Math.max(9,30-(K.dist-25)*.55),c:50+K.wind*1.2,req:Math.min(96,20+K.dist*1.25),spd:1.6+(K.dist-25)*.035});
+function kHud(){
+  const s=kSet();$('kd').textContent=K.dist;$('km').textContent=K.made;$('kx').textContent=3-K.miss;
+  $('kzone').style.left=(s.c-s.w/2)+'%';$('kzone').style.width=s.w+'%';$('kpr').style.left=s.req+'%';$('kreq').textContent=`Need ${Math.round(s.req)}%`;
+  $('kwind').textContent=K.wind===0?'No wind':`Wind ${Math.abs(K.wind)} mph ${K.wind>0?'→':'←'}`;
+  $('kbest').textContent=K.best?K.best+' yards':'none yet';
+  $('kbtn').textContent={idle:'Start training',aim:'Lock aim',power:'KICK!',flight:'...',over:'Train again'}[K.phase];
+  $('khelp').textContent={idle:'Tap the button, the field, or press space.',aim:'Stop the white line inside the green zone.',power:'Stop the power bar past the green line.',flight:'',over:`Session over: ${K.made} made, longest ${K.bestRun} yards.`}[K.phase];
+}
+const ballAt=(x,y,sc,rot)=>$('ball').setAttribute('transform',`translate(${x} ${y}) scale(${sc}) rotate(${rot||0})`);
+let kRun=0;
+function kStart(){if(!kRun){kRun=1;requestAnimationFrame(kLoop)}}
+function kLoop(t){
+  if(K.phase!=='aim'&&K.phase!=='power'){kRun=0;return}
+  const s=kSet(),e=(t-K.t0)/1000;
+  if(K.phase==='aim'){K.aim=50+48*Math.sin(e*s.spd*2);$('knd').style.left=K.aim+'%'}else{K.pow=50-50*Math.cos(e*s.spd*2.6);$('kpf').style.width=K.pow+'%'}
+  requestAnimationFrame(kLoop);
+}
+function kNew(){const m=Math.min(12,(K.dist-30)/2|0);K.wind=K.dist>=35?r(-m,m):0;K.pow=0;$('kpf').style.width='0%';ballAt(200,280,1.6);$('kres').className='kres'}
+async function kAction(){
+  if(K.phase==='flight')return;
+  if(K.phase==='idle'||K.phase==='over'){Object.assign(K,{dist:25,made:0,miss:0,bestRun:0});kNew();K.phase='aim';K.t0=performance.now();kHud();kStart();sfx.whistle();return}
+  if(K.phase==='aim'){K.lockA=K.aim;K.phase='power';K.t0=performance.now();kHud();sfx.tick();kStart();return}
+  K.phase='flight';kHud();sfx.thump();
+  const s=kSet(),off=K.lockA-s.c,inZ=Math.abs(off)<=s.w/2,strong=K.pow>=s.req,good=inZ&&strong;
+  const tx=200+off*3.2,ty=strong?60:150,dur=RM?10:1100,t0=performance.now();
+  await new Promise(res=>{const st=t=>{const p=Math.min(1,(t-t0)/dur);ballAt(200+(tx-200)*p,280+(ty-280)*p-Math.sin(p*Math.PI)*(strong?60:40),1.6-1.2*p,p*720);p<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
+  const el=$('kres');
+  if(good){K.made++;K.bestRun=Math.max(K.bestRun,K.dist);if(K.dist>K.best){K.best=K.dist;store.set('grFG',K.best)}el.textContent=`GOOD!! ${K.dist} yds`;el.className='kres show good';sfx.big();sfx.crowd(.2);if(K.dist>=44)unlock('fg44');if(K.dist>=55){unlock('fg55');boom()}K.dist+=5}
+  else{K.miss++;el.textContent=!strong?'SHORT!':off<0?'WIDE LEFT!':'WIDE RIGHT!';el.className='kres show miss';sfx.whiff()}
+  await sleep(1300);
+  if(K.miss>=3){K.phase='over';kHud();return}
+  kNew();K.phase='aim';K.t0=performance.now();kHud();kStart();
+}
+$('kbtn').onclick=kAction;$('kfield').onclick=kAction;
+$('kfield').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();kAction()}};
+addEventListener('keydown',e=>{if(e.key===' '&&(K.phase==='aim'||K.phase==='power')&&!$('clash').classList.contains('on')&&document.activeElement!==$('kfield')&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();kAction()}});
+ballAt(200,280,1.6);kHud();
+
+/* ---------- nav highlight ---------- */
+const IDS=['title','episodes','battle','training','season','quiz','files','trophies','lore'];
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const L=a.parentElement;if(a.offsetLeft<L.scrollLeft||a.offsetLeft+a.offsetWidth>L.scrollLeft+L.clientWidth)L.scrollTo({left:a.offsetLeft-40,behavior:RM?'auto':'smooth'})}})}),{rootMargin:'-45% 0px -50% 0px'});
+IDS.forEach(id=>navObs.observe($(id)));
+
+/* ---------- reset progress ---------- */
+let armed=0;
+$('wipe').onclick=()=>{
+  if(!armed){armed=1;$('wipe').textContent='Tap again to erase everything';setTimeout(()=>{armed=0;$('wipe').textContent='Reset my saved progress'},4000);return}
+  ['grTrophies','grBattle','grQuizBest','grFG','grWatched','grSeen'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  got={};drawTro();B.wins=B.losses=0;K.best=0;Q.best=0;watched[0]=watched[1]=0;seen.clear();render();kHud();armed=0;$('wipe').textContent='Progress erased';
+};
+
+/* ---------- keep game state across page updates ---------- */
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({b:{hp:B.hp,ki:B.ki,form:B.form,used:B.used,def:B.def,open:B.open,stun:B.stun,over:B.over,log:B.log},q:{set:Q.set,i:Q.i,score:Q.score,picked:Q.picked,streak:Q.streak},e:{ep:E.ep,k:E.k}}));
+const boot=d=>{
+  if(d&&d.b){Object.assign(B,d.b);B.busy=false}
+  if(d&&d.q&&Array.isArray(d.q.set)&&d.q.set.every(i=>BANK[i]))Object.assign(Q,d.q);
+  if(d&&d.e&&EPS[d.e.ep]){E.ep=d.e.ep;E.k=d.e.k;epDraw(false)}
+  showBanner();render();drawQuiz();
+};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+if(location.hash&&$(location.hash.slice(1)))setTimeout(()=>$(location.hash.slice(1)).scrollIntoView(),300);
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
+</body>
+</html>
