@@ -1,0 +1,19 @@
+# Checks every morning that ESPN's free score feeds still look the way the app expects.
+# If ESPN changes them, this run fails and GitHub emails the repository owner.
+name: ESPN data check
+on:
+  schedule:
+    - cron: '17 12 * * *'   # daily, 7:17 AM Eastern (12:17 UTC)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tests/espn-check.mjs

@@ -18,7 +18,7 @@ Game results, box score figures and history facts written into the apps were che
 
 ## Fonts
 
-- Graduate, Barlow, Barlow Condensed and Bangers are loaded from Google Fonts and are licensed under the SIL Open Font License 1.1.
+- Graduate, Barlow, Barlow Condensed and Bangers are licensed under the SIL Open Font License 1.1. Niners Sweep includes copies of Graduate, Barlow and Barlow Condensed in `niners/fonts/` (license texts alongside them, from the Fontsource packages). The Gold Rush Saga and the home page load their fonts from Google Fonts.
 
 ## Links
 

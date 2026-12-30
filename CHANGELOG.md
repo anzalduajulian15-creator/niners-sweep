@@ -1,5 +1,15 @@
 # Changelog
 
+## v6 — Dec 30, 2026
+
+- Friend challenges: send a link from Trivia Blitz, the Gauntlet or the Field Goal game; your friend gets your score as the target, and beating it pays 150 gold and a new trophy. No accounts or server needed.
+- Question of the Day on the Today screen, with a daily streak bonus
+- Live game mode during 49ers games: ESPN win probability, the current drive, every scoring play, and a "Who scores next?" call that pays 60 gold
+- Settings > Report a problem opens a pre-filled GitHub issue with the app version and recent errors; version number shown in Settings
+- 2 new trophies (18 total)
+- Under the hood: the app is now split into separate HTML, CSS and JavaScript files; fonts are bundled so the app loads faster and works fully offline; the service worker caches every file and always fetches updates first
+- Automatic browser tests run on GitHub for every push and pull request, and a daily check warns if ESPN's data changes
+
 ## v5 — Dec 30, 2026
 
 - New app layout with Home, Game Day, Play, Rewards and More tabs; bottom tab bar on phones

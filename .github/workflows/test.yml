@@ -1,0 +1,27 @@
+# Runs the browser tests on every push and pull request.
+# A red X on a commit or pull request means something broke; open the run to see which check failed.
+name: App tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: for f in niners/js/*.js niners/sw.js; do node --check "$f"; done
+      - name: Run browser tests
+        run: python tests/smoke.py

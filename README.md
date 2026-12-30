@@ -10,8 +10,8 @@ Free fan apps celebrating the San Francisco 49ers sweeping the Seattle Seahawks 
 
 Organized like a phone app, with five tabs:
 
-- **Home:** a daily dashboard (next game, free spin, challenges, Pick'em) and both Seattle wins on a jumbotron with play-by-play replays and box scores
-- **Game Day:** live 49ers and NFL scores from ESPN, Pick'em predictions, the season tracker, live NFC West standings, and links to official tickets and gear
+- **Home:** a daily dashboard (next game, free spin, challenges, Pick'em, friend challenges, Question of the Day) and both Seattle wins on a jumbotron with play-by-play replays and box scores
+- **Game Day:** live 49ers and NFL scores from ESPN, live game mode (win probability, drives, scoring plays, "who scores next" calls), Pick'em predictions, the season tracker, live NFC West standings, and links to official tickets and gear
 - **Play:** a battle simulator with a five-round Gauntlet, a field goal timing game, and Classic and 60-second Blitz trivia
 - **Rewards:** gold, Fan XP and levels, a daily streak, daily challenges, a prize wheel, the Fan Pass, the Gold Shop and a trophy case
 - **More:** highlights, player facts, team facts, history, Help, Settings (sound, reduced motion, larger text, progress transfer) and the legal pages
@@ -19,6 +19,31 @@ Organized like a phone app, with five tabs:
 ### The Gold Rush Saga (`/gold-rush`)
 
 An anime battle-show edition with comic-panel episodes, original cel-shaded fighters, power-up forms and a beam-clash finisher.
+
+## Code layout
+
+```
+niners/
+  index.html          page structure for every screen
+  css/app.css         styles
+  css/fonts.css       bundled fonts (fonts/ holds the files and their licenses)
+  js/diag.js          version number and on-device error log (loads first)
+  js/core.js          shared helpers and sound
+  js/rewards.js       gold, XP, levels, daily challenges, wheel, shop, Fan Pass, trophies
+  js/scores.js        jumbotron, replays, box scores, player facts
+  js/trivia.js        question bank, Classic trivia, Trivia Blitz
+  js/battle.js        battle simulator and the Gauntlet
+  js/kick.js          field goal game
+  js/gameday.js       ESPN scores, league ticker, standings, Pick'em
+  js/live.js          live game mode
+  js/social.js        friend challenges and Question of the Day
+  js/app.js           screens and navigation, Today screen, settings, startup
+  sw.js               offline support (bump its version on every release)
+tests/
+  smoke.py            browser tests, run on every push
+  espn-check.mjs      daily check that ESPN's feeds haven't changed
+  fixtures/           saved ESPN data the tests use
+```
 
 ## Install on a phone
 
@@ -39,4 +64,4 @@ This is an unofficial fan project, not affiliated with or endorsed by the NFL, t
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Changes merged into `main` go live automatically.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes merged into `main` go live automatically, and the browser tests run on every push and pull request.
